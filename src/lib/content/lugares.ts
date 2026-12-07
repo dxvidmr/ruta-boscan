@@ -1,5 +1,3 @@
-import type { Nivel } from '#lib/components/Certeza.svelte';
-
 export type Lugar = {
 	id: string;
 	nombre: string;
@@ -8,8 +6,6 @@ export type Lugar = {
 	zoom: number;
 	pitch?: number;
 	bearing?: number;
-	texto: string;
-	certeza?: Nivel;
 	/**
 	 * Si no se sabe en qué punto exacto estaba, la calle entera se marca en el mapa en lugar
 	 * de un punto. Nombres tal como figuran en OpenStreetMap.
@@ -72,9 +68,7 @@ export const lugares: Lugar[] = [
 		nombre: 'La ciudad de Boscán',
 		coord: [2.1768, 41.3828],
 		zoom: 15.4,
-		escala: 'ciudad',
-		texto:
-			'Casi todo lo que sabemos de Boscán en Barcelona se concentra en unas pocas calles de la ciudad vieja. El plano es el actual.'
+		escala: 'ciudad'
 	},
 	{
 		id: 'lledo-regomir',
@@ -84,10 +78,7 @@ export const lugares: Lugar[] = [
 		pitch: 50,
 		bearing: -20,
 		escala: 'ciudad',
-		trazado: ['Carrer de Lledó', 'Carrer del Regomir'],
-		texto:
-			'Los documentos sitúan a la familia Boscán entre la calle Lledó y la de Regomir. No se sabe con seguridad dónde estaba cada casa.',
-		certeza: 'probable'
+		trazado: ['Carrer de Lledó', 'Carrer del Regomir']
 	},
 	{
 		id: 'sant-just',
@@ -96,9 +87,7 @@ export const lugares: Lugar[] = [
 		zoom: 17.8,
 		pitch: 50,
 		bearing: 10,
-		escala: 'ciudad',
-		// REVISAR: que Lledó y Regomir pertenecían a esta parroquia
-		texto: 'Sant Just i Pastor era la parroquia de las calles Lledó y Regomir.'
+		escala: 'ciudad'
 	},
 	{
 		id: 'centelles',
@@ -107,10 +96,7 @@ export const lugares: Lugar[] = [
 		zoom: 17.8,
 		pitch: 55,
 		bearing: 30,
-		escala: 'ciudad',
-		texto:
-			'El Palau Centelles es una casa señorial de comienzos del siglo XVI que conserva su patio. Nada lo relaciona con Boscán. Es un ejemplo de cómo eran las casas de las familias de su posición.',
-		certeza: 'comparable'
+		escala: 'ciudad'
 	},
 	{
 		id: 'ardiaca',
@@ -119,10 +105,7 @@ export const lugares: Lugar[] = [
 		zoom: 17.8,
 		pitch: 50,
 		bearing: -10,
-		escala: 'ciudad',
-		texto:
-			'La Casa de l’Ardiaca reúne obras de épocas muy distintas, y no todo lo que hoy se ve es del siglo XVI.',
-		certeza: 'comparable'
+		escala: 'ciudad'
 	},
 	{
 		id: 'llibreteria',
@@ -133,10 +116,7 @@ export const lugares: Lugar[] = [
 		bearing: 0,
 		escala: 'ciudad',
 		// REVISAR: qué tramos actuales correspondían a la Llibreteria del siglo XVI
-		trazado: ['Baixada de la Llibreteria', 'Carrer de la Llibreteria'],
-		texto: 'La calle de la Llibreteria debe su nombre a los libreros que tenían allí sus tiendas.',
-		// REVISAR: ubicación de los talleres de imprenta de la época (no verificada)
-		certeza: 'ilustrativo'
+		trazado: ['Baixada de la Llibreteria', 'Carrer de la Llibreteria']
 	},
 	{
 		id: 'portaferrissa',
@@ -146,8 +126,7 @@ export const lugares: Lugar[] = [
 		pitch: 50,
 		bearing: -30,
 		escala: 'ciudad',
-		trazado: ['Carrer de la Portaferrissa'],
-		texto: 'En esta calle estaba la Casa Gralla, un palacio renacentista derribado en el siglo XIX.'
+		trazado: ['Carrer de la Portaferrissa']
 	},
 	{
 		id: 'montcada',
@@ -160,9 +139,6 @@ export const lugares: Lugar[] = [
 		zoom: 17.4,
 		pitch: 55,
 		bearing: 20,
-		escala: 'ciudad',
-		texto:
-			'Según la bibliografía, Boscán tuvo también casa en la calle Montcada, en lo que hoy es el número 13.',
-		certeza: 'probable'
+		escala: 'ciudad'
 	}
 ];

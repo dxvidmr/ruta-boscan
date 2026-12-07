@@ -6,32 +6,33 @@ export const secciones = [
 	{
 		id: 'barcelona',
 		numero: 'I',
-		titulo: 'Barcelona y su puerto',
-		resumen: 'La ciudad en la vista de Anton van den Wyngaerde, de 1563.'
+		titulo: 'Barcelona desde el mar',
+		resumen: 'La ciudad que conoció Boscán, en la vista de Anton van den Wyngaerde de 1563.'
 	},
 	{
 		id: 'mediterraneo',
 		numero: 'II',
-		titulo: 'El Mediterráneo',
-		resumen: 'Boscán, Navagero y Garcilaso, entre Barcelona, Granada y Nápoles.'
+		titulo: 'De Granada a Nápoles',
+		resumen: 'La conversación con Navagero en 1526 y la amistad con Garcilaso.'
 	},
 	{
 		id: 'ciudad',
 		numero: 'III',
-		titulo: 'Las calles de Boscán',
-		resumen: 'La ciudad vieja sobre un plano de hacia 1806.'
+		titulo: 'Por las calles de Boscán',
+		resumen: 'Lledó, Regomir, Montcada, la Casa Gralla y la Llibreteria, sobre el plano de 1806.'
 	},
 	{
 		id: 'libro',
 		numero: 'IV',
-		titulo: 'El libro de 1543',
-		resumen: 'Las obras de Boscán y Garcilaso, y el privilegio que pidió Ana Girón de Rebolledo.'
+		titulo: 'En el taller de Carles Amorós',
+		resumen:
+			'El acuerdo con el librero Joan Bages, la muerte del poeta y el privilegio de Ana Girón de Rebolledo.'
 	},
 	{
 		id: 'soneto',
 		numero: 'V',
 		titulo: 'Dulce soñar',
-		resumen: 'El soneto, junto a su página de 1543.'
+		resumen: 'Un soneto del segundo libro, junto a su página de 1543.'
 	}
 ] as const;
 

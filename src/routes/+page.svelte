@@ -200,7 +200,7 @@
 			},
 			titulo: 'La Llibreteria',
 			texto:
-				'El nombre de esta calle se debe a la actividad de los libreros que tenían aquí sus negocios. Uno de ellos era Jaume Manescal, cuya tienda estaba frente a la plaza de Sant Jaume. Los libreros no se limitaban a vender libros, sino que también financiaban las ediciones y encargaban su impresión a los talleres de la ciudad.'
+				'El nombre de esta calle se debe a la actividad de los libreros que tenían aquí sus negocios. Uno de ellos era Jaume Manescal, cuya tienda estaba frente a la plaza de Sant Jaume. Además de vender libros, financiaban las ediciones y encargaban su impresión a los talleres de la ciudad.'
 		},
 
 		// El libro de 1543: la portada aparece primero sobre el mapa, en la misma calle
