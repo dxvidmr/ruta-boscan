@@ -63,6 +63,11 @@
 		intro?: Snippet<[() => void, boolean]>;
 	} = $props();
 
+	/** Trocea un texto en tramos normales y en cursiva (marcados con <i>…</i>, sin más HTML) */
+	function tramos(texto: string) {
+		return texto.split(/<i>(.*?)<\/i>/).map((t, i) => ({ t, cursiva: i % 2 === 1 }));
+	}
+
 	let active = $state(0);
 	const actual = $derived(pasos[active]);
 	const imagenes = $derived([...new Set(pasos.flatMap((p) => (p.imagen ? [p.imagen] : [])))]);
@@ -210,7 +215,9 @@
 	{#snippet step(p: Paso)}
 		{#if p.titulo}<h2>{p.titulo}</h2>{/if}
 		{#if p.cita}<blockquote class="antigua">«{p.cita}»</blockquote>{/if}
-		<p>{p.texto}</p>
+		<p>
+			{#each tramos(p.texto) as { t, cursiva }, i (i)}{#if cursiva}<i>{t}</i>{:else}{t}{/if}{/each}
+		</p>
 		{#if p.certeza}<Certeza nivel={p.certeza} />{/if}
 		{#if p.enlace}
 			<!-- Enlace externo: no pasa por resolve() -->

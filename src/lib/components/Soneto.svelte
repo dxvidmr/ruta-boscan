@@ -118,8 +118,8 @@
 		</div>
 
 		<p class="rotulo">
-			Los sonetos de Boscán ocupan buena parte del segundo libro. Uno de ellos empieza «Dulce soñar
-			y dulce congoxarme».
+			El segundo libro reúne los sonetos y las canciones que Boscán escribió siguiendo los modelos
+			italianos.
 		</p>
 
 		<div class="lectura" inert={estado === 0}>

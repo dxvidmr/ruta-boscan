@@ -24,7 +24,7 @@
 			],
 			titulo: 'Barcelona, ciudad del Renacimiento',
 			texto:
-				'Esta es la Barcelona que conoció Juan Boscán. En sus calles había talleres de impresión y librerías, y en su puerto recalaban barcos procedentes de distintos lugares del Mediterráneo. El dibujante flamenco Anton van den Wyngaerde realizó esta vista en 1563, apenas veintiún años después de la muerte del poeta.'
+				'Desde el mar se distinguían las murallas de Barcelona, los campanarios de sus iglesias y las grandes casas de sus mercaderes y caballeros. En el interior de la ciudad trabajaban impresores, pintores y escultores, y comenzaban a difundirse los gustos literarios y artísticos del Renacimiento italiano. Esta era, en buena medida, la Barcelona que conoció Juan Boscán.'
 		},
 		{
 			imagen: 'wyngaerde',
@@ -76,7 +76,7 @@
 			},
 			titulo: 'Granada, 1526',
 			texto:
-				'En 1526, después de casarse en Sevilla, Carlos V e Isabel de Portugal se instalaron durante varios meses en Granada. Allí, mientras conversaba con Boscán sobre literatura, el embajador veneciano Andrea Navagero le sugirió que probara a escribir sonetos en castellano, como hacían los poetas italianos. Boscán recordó aquella conversación años después, en su carta a la duquesa de Soma.'
+				'En 1526, después de casarse en Sevilla, Carlos V e Isabel de Portugal se instalaron durante varios meses en Granada. Gracias a una carta de Boscán a la duquesa de Soma, sabemos que en esa ciudad el embajador veneciano Andrea Navagero le sugirió que probara a escribir sonetos en castellano, a la manera de los poetas italianos.'
 		},
 		{
 			mapa: {
@@ -90,7 +90,7 @@
 			titulo: 'Garcilaso en Nápoles',
 			// REVISAR: años de Garcilaso en Nápoles y alcance de su intervención en El cortesano
 			texto:
-				'Garcilaso vivió en Nápoles desde 1532. Cuando Boscán publicó en 1534 su traducción de El cortesano de Baltasar de Castiglione, puso al frente del libro una carta de Garcilaso.'
+				'En 1532, Garcilaso se instaló en Nápoles, donde entró al servicio del virrey Pedro de Toledo. Fue Garcilaso quien envió a Boscán un ejemplar de <i>El cortesano</i>, de Baltasar de Castiglione. Boscán lo tradujo al castellano y lo publicó en Barcelona en 1534, acompañado de una carta de su amigo.'
 		},
 		{
 			imagen: 'napoles',
@@ -104,7 +104,7 @@
 			fit: 'cover',
 			focus: { x: 0.57, y: 0.54, z: 1 },
 			texto:
-				'Así representaron Nápoles, vista desde su bahía, Georg Braun y Frans Hogenberg en su atlas de ciudades, publicado a partir de 1572.'
+				'Así aparece Nápoles en un atlas de ciudades que Georg Braun y Frans Hogenberg comenzaron a publicar en 1572. Es una imagen posterior a la estancia de Garcilaso, en la que podemos distinguir, como en Barcelona, el puerto, las fortificaciones y las calles de la ciudad.'
 		},
 
 		// De vuelta a Barcelona: el mapa sale de Nápoles y cruza el Mediterráneo
@@ -116,7 +116,8 @@
 				activo: 'Barcelona',
 				rutas: ['Nápoles']
 			},
-			texto: 'Volvamos a la ciudad de Barcelona.'
+			texto:
+				'Volvamos ahora a Barcelona y recorramos algunas de las calles en las que vivió Boscán.'
 		},
 
 		// La ciudad, sobre el plano de 1806
@@ -125,7 +126,7 @@
 			mapa: { centro: [2.1765, 41.3835], zoom: 14.6, plano: 1 },
 			titulo: 'La ciudad amurallada',
 			texto:
-				'Este plano se grabó hacia 1806, antes del derribo de las murallas. Dentro de ellas las calles habían cambiado poco desde el siglo XVI. La gran excepción es la Ciutadella, la fortaleza que se levantó después de 1714 sobre parte del barrio de la Ribera.'
+				'Este plano de Barcelona se publicó en 1806, cuando la ciudad todavía estaba rodeada de murallas. Aunque habían pasado más de dos siglos desde la muerte de Boscán, muchas de las calles que conoció seguían allí. A partir de mediados del siglo XIX, Barcelona creció más allá de sus murallas con la construcción del Eixample, pero buena parte del trazado de la ciudad antigua se ha conservado hasta nuestros días. Por eso todavía podemos recorrer muchas de las calles por las que caminó el poeta.'
 		},
 		{
 			mapa: {
@@ -137,7 +138,8 @@
 				calles: 0.5
 			},
 			titulo: 'Lledó y Regomir',
-			texto: lugar('lledo-regomir').texto
+			texto:
+				'Boscán pudo vivir durante algún tiempo en la casa de su familia paterna, en la calle de Lledó. Muy cerca de allí, en la calle del Regomir, se encontraba otra casa que había pertenecido a su familia materna y de la que pasó a ser propietario en 1536.'
 		},
 		{
 			mapa: {
@@ -151,7 +153,7 @@
 			titulo: 'La calle Montcada',
 			// REVISAR: fuente que sitúa la casa en el actual número 13
 			texto:
-				'Según la bibliografía, Boscán tuvo también casa en la calle Montcada, en lo que hoy es el número 13. La calle conserva todavía varios palacios de esos años.'
+				'En 1539, Boscán se casó con Ana Girón de Rebolledo, quien aportó al matrimonio una casa en la calle Montcada. Probablemente vivieron allí durante los últimos años de vida del poeta. Todavía se conservan en esta calle algunas de las grandes casas que pertenecieron a las familias acomodadas de Barcelona.'
 		},
 		{
 			mapa: {
@@ -165,7 +167,7 @@
 			titulo: 'La Casa Gralla',
 			// REVISAR: fecha de construcción (primera mitad del siglo XVI) y del derribo
 			texto:
-				'En la calle de la Portaferrissa se levantaba la Casa Gralla, un palacio renacentista que se derribó en el siglo XIX.'
+				'En la calle de la Portaferrissa se encontraba una de las casas más singulares de la Barcelona del Renacimiento. Pertenecía a las familias Desplà y Gralla, que reformaron el antiguo edificio medieval a principios del siglo XVI y lo dotaron de una fachada ricamente decorada. La casa fue derribada en 1856.'
 		},
 		{
 			mapa: {
@@ -178,14 +180,14 @@
 			},
 			documento: 'casaGralla',
 			texto:
-				'De las casas de Boscán no ha quedado ninguna imagen. La Casa Gralla sirve para hacerse una idea de cómo era la casa de una familia noble en la Barcelona de entonces. Así era su fachada hacia 1850.'
+				'No sabemos con exactitud qué aspecto tenían las casas en las que vivió Boscán, pero podemos acercarnos a ellas a través de otros edificios de la época. Esta imagen de la Casa Gralla nos permite conocer cómo era la fachada de una de las residencias más destacadas de la Barcelona del siglo XVI.'
 		},
 		{
 			imagen: 'casaGralla',
 			focus: { x: 0.47, y: 0.74, z: 2 },
 			// REVISAR: descripción de la portada
 			texto:
-				'La puerta se abría bajo un arco de medio punto enmarcado por columnas, y sobre ella se levantaba un gran relieve con escudos. Las ventanas repetían la misma decoración tallada en piedra.'
+				'La entrada principal estaba enmarcada por columnas, a la manera de un arco de triunfo romano. Sobre la puerta, dos ángeles sostenían los escudos de las familias Gralla y Desplà. Las guirnaldas y otros motivos tallados en piedra recuerdan la decoración de los edificios del Renacimiento italiano.'
 		},
 		{
 			mapa: {
@@ -197,7 +199,8 @@
 				calles: 0.5
 			},
 			titulo: 'La Llibreteria',
-			texto: lugar('llibreteria').texto
+			texto:
+				'El nombre de esta calle se debe a la actividad de los libreros que tenían aquí sus negocios. Uno de ellos era Jaume Manescal, cuya tienda estaba frente a la plaza de Sant Jaume. Los libreros no se limitaban a vender libros, sino que también financiaban las ediciones y encargaban su impresión a los talleres de la ciudad.'
 		},
 
 		// El libro de 1543: la portada aparece primero sobre el mapa, en la misma calle
@@ -215,7 +218,7 @@
 			titulo: 'Las obras, 1543',
 			// REVISAR: el convenio de 27 de marzo de 1542 (Joan Bages y los Amorós) y si Boscán intervino
 			texto:
-				'Boscán murió en 1542, con la edición ya concertada con los impresores. Su viuda, Ana Girón de Rebolledo, siguió adelante, y en 1543 el libro salió del taller de Carles Amorós con los poemas de Boscán y los de Garcilaso.'
+				'En marzo de 1542, Boscán y su esposa llegaron a un acuerdo con el librero Joan Bages para publicar los poemas que el escritor había ido reuniendo. Boscán murió aquel mismo año, pero Ana Girón de Rebolledo se encargó de continuar el proyecto. El libro salió del taller de Carles Amorós el 20 de marzo de 1543 e incluía también las poesías de Garcilaso.'
 		},
 		{
 			imagen: 'privilegio1543',
@@ -227,7 +230,7 @@
 			titulo: 'Ana Girón de Rebolledo',
 			cita: 'por parte de vos doña Anna Girón de Rebolledo, viuda del quondam Juan Boscán, caballero de Barcelona',
 			texto:
-				'Fue ella quien pidió el privilegio para imprimir la obra de su marido. El documento, fechado en Madrid el 18 de febrero de 1543, se imprimió al comienzo del libro.',
+				'En las primeras páginas del libro aparece el nombre de Ana Girón de Rebolledo. El documento que vemos aquí es el privilegio que obtuvo de Carlos V el 18 de febrero de 1543. Gracias a él, durante diez años nadie podía imprimir ni vender estas obras en los reinos mencionados en el documento sin su autorización.',
 			enlace: {
 				href: 'https://historia-hispanica.rah.es/biografias/52517-ana-giron-de-rebolledo',
 				texto: 'Su biografía en el Diccionario Biográfico de la Real Academia de la Historia'
