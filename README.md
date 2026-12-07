@@ -20,7 +20,7 @@ el mapa del Mediterráneo, la ciudad sobre el plano de hacia 1806 superpuesto al
 mismo scroll (`#barcelona`, `#mediterraneo`, `#ciudad`, `#libro`, `#soneto`); las secciones están
 en `src/lib/content/secciones.ts` y cada una empieza en el paso que lleva su `ancla`.
 
-El plano de 1806 se coloca sobre el mapa con las esquinas de `src/lib/content/planos.ts`.
+El plano de 1806 se coloca sobre el mapa con las esquinas de `src/lib/content/planos.ts`. Para reajustarlas, en desarrollo (`npm run dev`) se abre `/alinear/`: se mueve el plano con el teclado o se marcan pares de puntos (plano → sitio actual) y se copian las esquinas que salen. En el build esa página queda vacía.
 
 `FacsimileViewer` (visor libre de alta resolución) y `CompareSlider` (antes / ahora) no se usan
 ahora mismo, pero se conservan para incorporarlos al recorrido.
