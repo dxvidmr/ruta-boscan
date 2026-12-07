@@ -36,8 +36,8 @@ comparaciones explicadas, nunca a reconstrucciones presentadas como exactas.
 - Todos los textos explicativos podrán escucharse además de leerse; el audio es opcional y lleva
   transcripción.
 - Fotografías y vídeos nuevos de Barcelona grabados por el autor (a menudo con móvil).
-- Demo de cinco muestras para la reunión de propuesta del 9-12-2026 (vista 1563, lugares, *Obras*
-  de 1543, Casa Gralla, poema).
+- Demo para la reunión de propuesta del 9-12-2026: un único recorrido en scroll (vista de 1563,
+  Mediterráneo, calles sobre el plano de hacia 1806, _Obras_ de 1543 y el soneto «Dulce soñar»).
 
 ## Capabilities and Constraints
 
@@ -58,7 +58,7 @@ comparaciones explicadas, nunca a reconstrucciones presentadas como exactas.
 ## Evidence on Hand
 
 - Imágenes registradas en `src/lib/content/media.ts`: Wyngaerde 1563 (vista y dibujo), Braun y
-  Hogenberg 1572, portada, privilegio y folio 1 de las *Obras* de 1543 (Internet Archive, ejemplar de
+  Hogenberg 1572, portada, privilegio y folio 1 de las _Obras_ de 1543 (Internet Archive, ejemplar de
   la Boston Public Library), Casa Gralla h. 1850 (MNAC).
 - Propuesta completa en Notion («Boscán y la Barcelona del Renacimiento»).
 - Pendientes, no fabricar: grabaciones de narración, poemas y entrevistas; fotos actuales de los

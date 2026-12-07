@@ -10,17 +10,56 @@ export type Lugar = {
 	bearing?: number;
 	texto: string;
 	certeza?: Nivel;
+	/**
+	 * Si no se sabe en qué punto exacto estaba, la calle entera se marca en el mapa en lugar
+	 * de un punto. Nombres tal como figuran en OpenStreetMap.
+	 */
+	trazado?: string[];
 	/** Marcadores que se muestran en este paso */
 	escala: 'mediterraneo' | 'ciudad';
+};
+
+/** Encuadre del mapa en un paso de la narración */
+export type Vista = {
+	centro: [number, number];
+	zoom: number;
+	pitch?: number;
+	bearing?: number;
+	/** Qué marcadores se muestran */
+	marcadores?: 'mediterraneo' | 'ciudad';
+	/** Lugar (id) o ciudad (nombre) resaltado */
+	activo?: string;
+	/** Ciudades unidas con Barcelona por una ruta */
+	rutas?: string[];
+	/** Opacidad del plano de 1806 sobre el mapa actual (0–1) */
+	plano?: number;
+	/** Intensidad inicial de las calles actuales dibujadas sobre el plano (0–1) */
+	calles?: number;
+	/** Calles marcadas enteras, por su nombre en OpenStreetMap */
+	trazos?: string[];
 };
 
 export const ciudades: { nombre: string; coord: [number, number] }[] = [
 	{ nombre: 'Barcelona', coord: [2.1734, 41.3851] },
 	{ nombre: 'Valencia', coord: [-0.3763, 39.4699] },
 	{ nombre: 'Granada', coord: [-3.5986, 37.1773] },
+	{ nombre: 'Cagliari', coord: [9.1217, 39.2238] },
+	{ nombre: 'Palermo', coord: [13.3615, 38.1157] },
 	{ nombre: 'Nápoles', coord: [14.2681, 40.8518] },
 	{ nombre: 'Venecia', coord: [12.3155, 45.4408] }
 ];
+
+export function vistaDe(l: Lugar): Vista {
+	return {
+		centro: l.coord,
+		zoom: l.zoom,
+		pitch: l.pitch,
+		bearing: l.bearing,
+		marcadores: l.escala,
+		activo: l.id,
+		trazos: l.trazado
+	};
+}
 
 export const lugares: Lugar[] = [
 	{
@@ -35,11 +74,12 @@ export const lugares: Lugar[] = [
 	{
 		id: 'lledo-regomir',
 		nombre: 'Calles Lledó y Regomir',
-		coord: [2.1781, 41.3815],
+		coord: [2.1791, 41.3819],
 		zoom: 17.6,
 		pitch: 50,
 		bearing: -20,
 		escala: 'ciudad',
+		trazado: ['Carrer de Lledó', 'Carrer del Regomir'],
 		texto:
 			'Los documentos sitúan a la familia Boscán entre la calle Lledó y la de Regomir. No se sabe con seguridad dónde estaba cada casa.',
 		certeza: 'probable'
@@ -87,6 +127,8 @@ export const lugares: Lugar[] = [
 		pitch: 45,
 		bearing: 0,
 		escala: 'ciudad',
+		// REVISAR: qué tramos actuales correspondían a la Llibreteria del siglo XVI
+		trazado: ['Baixada de la Llibreteria', 'Carrer de la Llibreteria'],
 		texto:
 			'La calle de la Llibreteria debe su nombre a los libreros que tenían allí sus tiendas. Las direcciones de los talleres de imprenta de la época no están verificadas.',
 		certeza: 'ilustrativo'
@@ -99,18 +141,21 @@ export const lugares: Lugar[] = [
 		pitch: 50,
 		bearing: -30,
 		escala: 'ciudad',
+		trazado: ['Carrer de la Portaferrissa'],
 		texto: 'En esta calle estaba la Casa Gralla, un palacio renacentista derribado en el siglo XIX.'
 	},
 	{
 		id: 'montcada',
-		nombre: 'Calle Montcada',
-		coord: [2.1811, 41.3847],
+		nombre: 'Montcada, 13',
+		// Número 13 actual, según OpenStreetMap
+		// REVISAR: fuente que sitúa la casa en el número 13 y si la numeración de entonces coincide
+		coord: [2.1807, 41.3852],
 		zoom: 17.4,
 		pitch: 55,
 		bearing: 20,
 		escala: 'ciudad',
 		texto:
-			'La bibliografía menciona otra residencia de Boscán en la calle Montcada, en el barrio de la Ribera.',
+			'Según la bibliografía, Boscán tuvo también casa en la calle Montcada, en lo que hoy es el número 13.',
 		certeza: 'probable'
 	}
 ];

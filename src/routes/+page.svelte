@@ -1,36 +1,191 @@
 <script lang="ts">
 	import GuidedScene, { type Paso } from '#lib/components/GuidedScene.svelte';
-	import Siguiente from '#lib/components/Siguiente.svelte';
+	import Soneto from '#lib/components/Soneto.svelte';
+	import { lugares, vistaDe } from '#lib/content/lugares.ts';
 
+	const lugar = (id: string) => lugares.find((l) => l.id === id)!;
+
+	// Un solo recorrido: la ciudad en el grabado, el Mediterráneo en el mapa, las calles
+	// sobre el plano de 1806 y, al final, el libro de 1543 hasta la página del soneto.
 	const pasos: Paso[] = [
+		// La ciudad en la vista de Wyngaerde
 		{
+			ancla: 'barcelona',
 			imagen: 'wyngaerde',
+			fit: 'cover',
 			focus: { x: 0.53, y: 0.5, z: 1 },
 			titulo: 'Barcelona, ciudad del Renacimiento',
 			texto:
-				'En la Barcelona del siglo XVI se imprimían traducciones y poemas que encontraban lectores en otras ciudades. La obra de Juan Boscán permite seguir esos intercambios con Italia. Wyngaerde dibujó esta vista en 1563, dos décadas después de la muerte del poeta.'
+				'En tiempos de Boscán, Barcelona tenía varias imprentas, libreros en la calle de la Llibreteria y un puerto con barcos que iban y venían de Italia. Anton van den Wyngaerde dibujó esta vista en 1563, veintiún años después de la muerte del poeta.'
 		},
 		{
 			imagen: 'wyngaerde',
-			focus: { x: 0.53, y: 0.5, z: 1 },
+			fit: 'cover',
+			focus: { x: 0.55, y: 0.62, z: 2.4 },
+			titulo: 'El puerto',
+			// REVISAR: fechas de los embarques de Carlos V (1529) y de la armada de Túnez (1535)
+			texto:
+				'Desde esta playa embarcó Carlos V en 1529 camino de Italia, donde iba a ser coronado emperador en Bolonia. En 1535 salió de Barcelona la armada que tomó Túnez, y en ella iba Garcilaso de la Vega, amigo de Boscán.'
+		},
+
+		// El Mediterráneo
+		{
+			ancla: 'mediterraneo',
+			mapa: {
+				centro: [5.4, 40.4],
+				zoom: 4.6,
+				marcadores: 'mediterraneo',
+				rutas: ['Cagliari', 'Palermo', 'Nápoles']
+			},
+			titulo: 'Una monarquía en el Mediterráneo',
+			// REVISAR: la llegada de libros italianos por mar a Barcelona
+			texto:
+				'Cerdeña, Sicilia y el reino de Nápoles pertenecían, como Cataluña, a la monarquía de Carlos V. Entre Barcelona e Italia el viaje por mar era frecuente, y por esa misma vía llegaban a la ciudad libros italianos.'
+		},
+		{
+			mapa: {
+				centro: [2.1734, 41.3851],
+				zoom: 6.4,
+				marcadores: 'mediterraneo',
+				activo: 'Barcelona'
+			},
 			documento: 'portada1543',
 			titulo: 'Juan Boscán',
+			// REVISAR: fecha de nacimiento (las propuestas van de 1487 a 1492)
 			texto:
-				'Poeta barcelonés, tradujo al castellano El cortesano de Baltasar de Castiglione y ensayó en sus versos formas italianas como el soneto. Su nombre comparte la portada de esta edición con el de su amigo Garcilaso de la Vega.'
+				'Juan Boscán nació en Barcelona a finales del siglo XV. Sirvió en la corte de Carlos V, donde fue ayo del joven duque de Alba, y murió en 1542. Su nombre encabeza la portada del libro que reunió sus poemas un año después.'
+		},
+		{
+			mapa: {
+				centro: [-0.7, 39.3],
+				zoom: 5.6,
+				marcadores: 'mediterraneo',
+				activo: 'Granada',
+				rutas: ['Granada']
+			},
+			titulo: 'Granada, 1526',
+			texto:
+				'Tras su boda en Sevilla, Carlos V pasó en Granada buena parte de 1526. Allí el embajador veneciano Andrea Navagero le preguntó a Boscán por qué no probaba a escribir en castellano sonetos y otras formas de los poetas italianos. Boscán lo contó años después en la carta a la duquesa de Soma que abre el segundo libro de sus obras.'
+		},
+		{
+			mapa: {
+				centro: [8.2, 41.1],
+				zoom: 5.2,
+				marcadores: 'mediterraneo',
+				activo: 'Nápoles',
+				rutas: ['Nápoles']
+			},
+			titulo: 'Garcilaso en Nápoles',
+			// REVISAR: años de Garcilaso en Nápoles y alcance de su intervención en El cortesano
+			texto:
+				'Garcilaso vivió en Nápoles desde 1532. Cuando Boscán publicó en 1534 su traducción de El cortesano de Baltasar de Castiglione, puso al frente del libro una carta de Garcilaso.'
 		},
 		{
 			imagen: 'napoles',
+			fit: 'cover',
 			focus: { x: 0.57, y: 0.54, z: 1 },
-			titulo: 'Garcilaso en Nápoles',
 			texto:
-				'Garcilaso se instaló en Nápoles en 1532 y entró en contacto con los poetas de la ciudad. En un viaje de vuelta a España revisó con Boscán el borrador de El cortesano. Esta vista, publicada en 1572, muestra la ciudad desde su bahía.'
+				'Así representaron Nápoles, vista desde su bahía, Georg Braun y Frans Hogenberg en su atlas de ciudades, publicado a partir de 1572.'
+		},
+
+		// La ciudad, sobre el plano de 1806
+		{
+			ancla: 'ciudad',
+			mapa: { centro: [2.1765, 41.3835], zoom: 14.6, plano: 1 },
+			titulo: 'La ciudad amurallada',
+			texto:
+				'Este plano se grabó hacia 1806, antes del derribo de las murallas. Dentro de ellas las calles habían cambiado poco desde el siglo XVI. La gran excepción es la Ciutadella, la fortaleza que se levantó después de 1714 sobre parte del barrio de la Ribera.'
 		},
 		{
-			imagen: 'wyngaerde',
-			focus: { x: 0.59, y: 0.41, z: 1.2 },
-			titulo: 'Ana Girón de Rebolledo',
+			mapa: {
+				...vistaDe(lugar('lledo-regomir')),
+				pitch: 0,
+				bearing: 0,
+				zoom: 17,
+				plano: 1,
+				calles: 0.5
+			},
+			titulo: 'Lledó y Regomir',
+			texto: lugar('lledo-regomir').texto
+		},
+		{
+			mapa: {
+				...vistaDe(lugar('montcada')),
+				pitch: 0,
+				bearing: 0,
+				zoom: 17.2,
+				plano: 1,
+				calles: 0.5
+			},
+			titulo: 'La calle Montcada',
+			// REVISAR: fuente que sitúa la casa en el actual número 13
 			texto:
-				'Tras la muerte de Boscán, su viuda, Ana Girón de Rebolledo, obtuvo el privilegio para imprimir los poemas de Boscán y Garcilaso. En 1543 salieron juntos en Barcelona, del taller de Carles Amorós.'
+				'Según la bibliografía, Boscán tuvo también casa en la calle Montcada, en lo que hoy es el número 13. La calle conserva todavía varios palacios de esos años.'
+		},
+		{
+			mapa: {
+				...vistaDe(lugar('llibreteria')),
+				pitch: 0,
+				bearing: 0,
+				zoom: 17,
+				plano: 1,
+				calles: 0.5
+			},
+			titulo: 'La Llibreteria',
+			texto: lugar('llibreteria').texto
+		},
+		{
+			mapa: {
+				...vistaDe(lugar('portaferrissa')),
+				pitch: 0,
+				bearing: 0,
+				zoom: 16.8,
+				plano: 1,
+				calles: 0.5
+			},
+			documento: 'casaGralla',
+			titulo: 'La Casa Gralla',
+			// REVISAR: fecha de construcción (primera mitad del siglo XVI) y del derribo
+			texto:
+				'De las casas de Boscán no ha quedado ninguna imagen. Para hacerse una idea de cómo era una casa noble de la Barcelona de entonces sirve la Casa Gralla, un palacio renacentista de la calle de la Portaferrissa que se derribó en el siglo XIX.'
+		},
+		{
+			imagen: 'casaGralla',
+			focus: { x: 0.47, y: 0.74, z: 2 },
+			// REVISAR: descripción de la portada
+			texto:
+				'La puerta se abría bajo un arco de medio punto enmarcado por columnas, y sobre ella se levantaba un gran relieve con escudos. Las ventanas repetían la misma decoración tallada en piedra.'
+		},
+
+		// El libro de 1543
+		{
+			ancla: 'libro',
+			imagen: 'portada1543',
+			focus: { x: 0.5, y: 0.5, z: 1 },
+			titulo: 'Las obras, 1543',
+			// REVISAR: el convenio de 27 de marzo de 1542 (Joan Bages y los Amorós) y si Boscán intervino
+			texto:
+				'Boscán murió en 1542, con la edición ya concertada con los impresores. Su viuda, Ana Girón de Rebolledo, siguió adelante, y en 1543 el libro salió del taller de Carles Amorós con los poemas de Boscán y los de Garcilaso.'
+		},
+		{
+			imagen: 'privilegio1543',
+			focus: { x: 0.45, y: 0.48, z: 2.6 },
+			titulo: 'Ana Girón de Rebolledo',
+			cita: 'por parte de vos doña Anna Girón de Rebolledo, viuda del quondam Juan Boscán, caballero de Barcelona',
+			texto:
+				'Fue ella quien pidió el privilegio para imprimir la obra de su marido. El documento, fechado en Madrid el 18 de febrero de 1543, se imprimió al comienzo del libro.'
+		},
+		{
+			imagen: 'soneto1543',
+			focus: { x: 0.5, y: 0.5, z: 1 },
+			titulo: 'Dulce soñar',
+			texto:
+				'Los sonetos de Boscán ocupan buena parte del segundo libro. Este se imprimió en el folio LIIII vuelto.'
+		},
+		{
+			imagen: 'soneto1543',
+			focus: { x: 0.5, y: 0.22, z: 2 },
+			texto: 'Boscán habla de un sueño feliz que se acaba al despertar.'
 		}
 	];
 </script>
@@ -40,19 +195,26 @@
 </svelte:head>
 
 <main>
-	<GuidedScene {pasos} fit="cover">
+	<GuidedScene {pasos}>
 		{#snippet intro(enter, atStart)}
 			<header class="portada">
 				<h1>Boscán y la Barcelona<br />del Renacimiento</h1>
-				<button type="button" class="label" onclick={enter} inert={!atStart}>
-					Explorar Barcelona <span aria-hidden="true">↓</span>
+				<!-- Un ratón con la rueda en movimiento: invita a bajar; al pulsarlo, baja solo -->
+				<button
+					type="button"
+					class="raton"
+					onclick={enter}
+					inert={!atStart}
+					aria-label="Empezar el recorrido"
+				>
+					<span class="rueda" aria-hidden="true"></span>
 				</button>
 			</header>
 		{/snippet}
 	</GuidedScene>
-</main>
 
-<Siguiente slug="" />
+	<Soneto id="soneto" />
+</main>
 
 <style>
 	.portada {
@@ -62,28 +224,67 @@
 		align-items: flex-start;
 		justify-content: flex-end;
 		gap: var(--space-m);
-		padding: var(--space-2xl) var(--gutter);
-		background: linear-gradient(0deg, var(--night), rgb(18 17 15 / 0.62) 30%, transparent 68%);
+		/* Abajo deja sitio al ratón */
+		padding: var(--space-2xl) var(--gutter) calc(var(--space-l) * 2 + 2.4rem);
 	}
 
 	h1 {
 		font-size: var(--text-3xl);
 	}
 
-	button {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-xs);
-		min-height: 2.75rem;
+	.raton {
+		position: absolute;
+		left: 50%;
+		bottom: var(--space-l);
+		translate: -50% 0;
+		display: grid;
+		justify-items: center;
+		width: 1.5rem;
+		height: 2.4rem;
 		padding: 0;
-		border: 0;
-		border-bottom: 1px solid currentColor;
+		border: 1.5px solid currentColor;
+		border-radius: 0.75rem;
 		background: transparent;
-		color: inherit;
+		color: var(--night-ink);
+		opacity: 0.85;
 		cursor: pointer;
+		transition: opacity var(--duration-fast) var(--ease-out);
 	}
 
-	button span {
-		font-size: var(--text-base);
+	.raton:hover {
+		opacity: 1;
+	}
+
+	.rueda {
+		width: 2px;
+		height: 0.45rem;
+		margin-top: 0.4rem;
+		border-radius: 1px;
+		background: currentColor;
+		animation: rueda 2.2s var(--ease-in-out) infinite;
+	}
+
+	@keyframes rueda {
+		0% {
+			opacity: 0;
+			translate: 0 -0.15rem;
+		}
+		25% {
+			opacity: 1;
+		}
+		70% {
+			opacity: 0;
+			translate: 0 0.7rem;
+		}
+		100% {
+			opacity: 0;
+			translate: 0 0.7rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.rueda {
+			animation: none;
+		}
 	}
 </style>

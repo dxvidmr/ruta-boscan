@@ -155,7 +155,7 @@ rotula, como texto de catálogo y cartela de sala.
 - **Body** (400, 1.0625–1.25rem, 1.6): texto corrido, columna máxima de 36rem.
 - **Caption** (Open Sans 400, 0.875–0.9375rem, 1.3): pies de imagen, créditos, controles.
 - **Label** (Open Sans 500, 0.75–0.8125rem, tracking 0.12em, mayúsculas): cabecera, nivel de
-  certeza, etiquetas del comparador y el «Siguiente» del pie. Nunca como ceja sobre un título.
+  certeza y etiquetas del comparador. Nunca como ceja sobre un título.
 
 ### Named Rules
 
@@ -217,11 +217,14 @@ en una afirmación histórica de la narración.
 ### Navigation
 
 Cabecera fija mínima en rótulo: a la izquierda el título del proyecto, que lleva al principio; a
-la derecha «Índice», que abre un panel lateral sobre papel con los recorridos. La web no empieza
-con un menú: la portada abre directamente el primer recorrido y cada uno termina en «Siguiente».
-La cabecera usa mezcla «difference» para
-leerse sobre papel y sobre imagen. Al final de cada recorrido, un gran enlace centrado al siguiente
-en Garamond, que vira a rúbrica al pasar el ratón.
+la derecha «Índice», que abre un panel lateral sobre papel con las secciones del recorrido y marca
+en rúbrica la que se está leyendo. La web es un único scroll y no empieza con un menú: el índice
+solo salta a cada sección dentro de él. La cabecera lleva detrás una franja de noche
+desenfocada que se desvanece hacia abajo, sin borde, para leerse sobre imagen y sobre el mapa claro.
+
+La portada es solo el título sobre la vista de Wyngaerde y un ratón con la rueda en movimiento. Al
+bajar, título y sombra se desvanecen siguiendo el scroll mientras sube la primera tarjeta. La sombra
+va en la capa fija del fondo y no se desplaza, para que no se le vea el corte.
 
 ### Crédito
 

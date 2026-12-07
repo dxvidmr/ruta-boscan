@@ -12,6 +12,7 @@
 		graphic,
 		step,
 		intro,
+		anclas = [],
 		tone = 'light',
 		align = 'left'
 	}: {
@@ -20,24 +21,38 @@
 		graphic: Snippet<[number]>;
 		step: Snippet<[T, number]>;
 		intro?: Snippet<[() => void, boolean]>;
+		/** id de cada paso, para que el índice pueda saltar a él */
+		anclas?: (string | undefined)[];
 		tone?: 'light' | 'dark';
 		align?: 'left' | 'right' | 'center';
 	} = $props();
 
 	let container: HTMLElement;
-	let atStart = $state(true);
+	/** Paso de la portada al primer paso, de 0 a 1, ligado al scroll */
+	let progreso = $state(0);
+	const atStart = $derived(progreso < 0.5);
+
+	// Distancia de scroll (en alturas de pantalla) a lo largo de la cual la portada se desvanece
+	// y aparece la primera tarjeta. Coincide con el scroll-margin del primer paso.
+	const RECORRIDO_INTRO = 0.75;
 
 	function enter() {
 		const top = container.getBoundingClientRect().top + window.scrollY;
-		window.scrollTo({ top: top + 32, behavior: 'instant' });
-		atStart = false;
+		const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		window.scrollTo({
+			top: top + innerHeight * RECORRIDO_INTRO,
+			behavior: reducido ? 'instant' : 'smooth'
+		});
 		const card = container.querySelector<HTMLElement>('[data-step] .card');
 		card?.setAttribute('tabindex', '-1');
 		card?.focus({ preventScroll: true });
 	}
 
 	onMount(() => {
-		const updateIntro = () => (atStart = container.getBoundingClientRect().top >= -8);
+		const updateIntro = () => {
+			const recorrido = -container.getBoundingClientRect().top / (innerHeight * RECORRIDO_INTRO);
+			progreso = Math.min(1, Math.max(0, recorrido));
+		};
 		if (intro) {
 			updateIntro();
 			window.addEventListener('scroll', updateIntro, { passive: true });
@@ -62,6 +77,7 @@
 	class="scrolly {tone}"
 	class:with-intro={Boolean(intro)}
 	class:at-start={intro && atStart}
+	style:--intro={intro ? progreso : undefined}
 	bind:this={container}
 >
 	{#if intro}
@@ -73,10 +89,11 @@
 	{/if}
 	<div class="graphic">
 		{@render graphic(active)}
+		{#if intro}<div class="sombra-intro" aria-hidden="true"></div>{/if}
 	</div>
 	<div class="steps {align}">
 		{#each steps as s, i (i)}
-			<div class="step" data-step class:is-active={i === active}>
+			<div class="step" id={anclas[i]} data-step class:is-active={i === active}>
 				<div class="card">
 					{@render step(s, i)}
 				</div>
@@ -121,8 +138,11 @@
 		padding-top: 20svh;
 	}
 
+	/* La primera tarjeta llega desde abajo mientras la portada se desvanece */
 	.with-intro .step:first-child {
-		padding-top: 0;
+		padding-top: 60svh;
+		/* Al saltar aquí desde el índice se llega con la portada ya desvanecida */
+		scroll-margin-top: -75svh;
 	}
 
 	.intro-shell {
@@ -133,21 +153,36 @@
 		pointer-events: none;
 	}
 
+	/* Portada y primera tarjeta se funden siguiendo el scroll (--intro, de 0 a 1) */
 	.intro {
 		position: absolute;
 		inset: 0;
-		opacity: 0;
-		transition: opacity var(--duration-fast) var(--ease-out);
+		opacity: clamp(0, 1 - var(--intro, 1) * 1.5, 1);
+		transform: translateY(calc(var(--intro, 1) * -8svh));
+		will-change: opacity, transform;
+	}
+
+	/* Oscurece la imagen bajo el título. Va en la capa fija del fondo y solo se desvanece:
+	   si se desplazara con el título se le vería el borde. */
+	.sombra-intro {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(0deg, var(--night), rgb(18 17 15 / 0.62) 30%, transparent 68%);
+		opacity: clamp(0, 1 - var(--intro, 1) * 1.1, 1);
+		pointer-events: none;
 	}
 
 	.at-start .intro {
 		pointer-events: auto;
-		opacity: 1;
+	}
+
+	.with-intro .step:first-child .card {
+		opacity: clamp(0, (var(--intro, 1) - 0.3) * 1.8, 1);
+		transition: none;
 	}
 
 	.at-start .step:first-child .card {
 		pointer-events: none;
-		opacity: 0;
 	}
 
 	.right .step {
@@ -191,8 +226,11 @@
 			max-width: 32rem;
 		}
 
+		/* Aquí la tarjeta se apoya abajo: el paso se alarga para que termine de subir
+		   justo cuando la portada acaba de desvanecerse (a 0,75 pantallas de scroll). */
 		.with-intro .step:first-child {
-			padding-bottom: 13svh;
+			min-height: 175svh;
+			padding-bottom: 8svh;
 		}
 	}
 

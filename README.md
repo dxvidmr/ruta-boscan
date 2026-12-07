@@ -12,21 +12,21 @@ npm run preview:subdir      # sirve build/ en http://localhost:4180/departamento
 La carpeta `build/` funciona colgada en cualquier subdirectorio de cualquier servidor web, sin
 configuración. Ver `CLAUDE.md` para las decisiones técnicas y de diseño.
 
-## Recorridos
+## El recorrido
 
-La portada abre directamente el primer recorrido; cada uno termina en «Siguiente» y el índice
-está siempre en la barra superior. El orden está en `src/lib/content/muestras.ts`.
+Toda la web es un único scroll en la portada (`src/routes/+page.svelte`): la vista de Wyngaerde,
+el mapa del Mediterráneo, la ciudad sobre el plano de hacia 1806 superpuesto al actual, el libro de
+1543 y el soneto «Dulce soñar». El índice de la barra superior salta a cada sección dentro del
+mismo scroll (`#barcelona`, `#mediterraneo`, `#ciudad`, `#libro`, `#soneto`); las secciones están
+en `src/lib/content/secciones.ts` y cada una empieza en el paso que lleva su `ancla`.
 
-| Ruta            | Recurso                                                              |
-| --------------- | -------------------------------------------------------------------- |
-| `/`             | Panorámica de Barcelona, facsímil de 1543 y vista histórica de Nápoles |
-| `/lugares/`     | Mapa vinculado al scroll                                             |
-| `/obras-1543/`  | Facsímil ampliable: portada y privilegio de las _Obras_ de 1543      |
-| `/casa-gralla/` | Comparación antes / ahora                                            |
-| `/poema/`       | Texto con audio sincronizado, junto a su página de 1543              |
+El plano de 1806 se coloca sobre el mapa con las esquinas de `src/lib/content/planos.ts`.
+
+`FacsimileViewer` (visor libre de alta resolución) y `CompareSlider` (antes / ahora) no se usan
+ahora mismo, pero se conservan para incorporarlos al recorrido.
 
 ### Añadir la grabación del poema
 
 1. Guardar el audio como `static/media/audio/dulce-sonar.m4a` (sirve el formato del móvil).
-2. Abrir `/poema/?marcar`, reproducir y pulsar la barra espaciadora al empezar cada verso.
-3. Copiar los tiempos que aparecen en `tiempos` de `src/routes/poema/+page.svelte`.
+2. Abrir `/?marcar#soneto`, reproducir y pulsar la barra espaciadora al empezar cada verso.
+3. Copiar los tiempos que aparecen en `tiempos` de `src/lib/components/Soneto.svelte`.

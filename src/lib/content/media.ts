@@ -69,6 +69,10 @@ const media = {
 		},
 		license: 'Dominio público'
 	},
+	// REVISAR: la ficha de Internet Archive describe este ejemplar como facsímil de 1936
+	// (Madrid, Biblioteca Nueva), pero lleva el exlibris del legado de George Ticknor (m. 1871)
+	// y una nota manuscrita «Esta edición es la primera»: probablemente es un original de 1543.
+	// Confirmar con la Boston Public Library (signatura D.154.25) antes de publicar los créditos.
 	portada1543: {
 		file: '/media/obras-1543/portada.jpg',
 		width: 2370,
@@ -120,6 +124,19 @@ const media = {
 			url: 'https://archive.org/details/lasobrasdeboscan00bosc_2/page/n139/mode/1up'
 		},
 		license: 'Obra en dominio público; reproducción por confirmar'
+	},
+	plano1806: {
+		file: '/media/planos/barcelona-1806.jpg',
+		width: 2871,
+		height: 2014,
+		title: 'Plano de la ciudad y del puerto de Barcelona',
+		author: 'Pierre Lartigue y Jacques Moulinier',
+		date: 'h. 1806',
+		source: {
+			label: 'Biblioteca Nacional de España, vía Wikimedia Commons',
+			url: 'https://commons.wikimedia.org/wiki/File:BNE.Barcelona.planos.1806.jpg'
+		},
+		license: 'Dominio público'
 	},
 	casaGralla: {
 		file: '/media/arquitectura/casa-gralla-1850.jpg',

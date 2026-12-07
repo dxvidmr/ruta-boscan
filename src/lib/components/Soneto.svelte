@@ -1,10 +1,14 @@
+<!--
+	El soneto «Dulce soñar» junto a su página de 1543, con la lectura grabada.
+	Se usa al final del recorrido de la portada y en la página del poema.
+-->
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import MuestraChrome from '#lib/components/MuestraChrome.svelte';
-	import MuestraIntro from '#lib/components/MuestraIntro.svelte';
-	import PoemPlayer from '#lib/components/PoemPlayer.svelte';
-	import Credit from '#lib/components/Credit.svelte';
+	import PoemPlayer from './PoemPlayer.svelte';
+	import Credit from './Credit.svelte';
 	import { getMedia } from '#lib/content/media.ts';
+
+	let { id }: { id?: string } = $props();
 
 	const pagina = getMedia('soneto1543');
 
@@ -31,38 +35,31 @@
 	const tiempos: number[] = [];
 </script>
 
-<MuestraChrome slug="poema">
-	<MuestraIntro titulo="Dulce soñar">
-		En este soneto Boscán habla de un sueño feliz que termina al despertar. Se imprimió en 1543, en
-		el folio LIIII vuelto de sus obras.
-	</MuestraIntro>
+<section class="soneto" {id} aria-label="Soneto «Dulce soñar y dulce congojarme»">
+	<figure class="pagina">
+		<img
+			src={pagina.src}
+			alt="El soneto «Dulce soñar y dulce congoxarme» en la edición de Barcelona de 1543, folio LIIII vuelto"
+			width={pagina.width}
+			height={pagina.height}
+			loading="lazy"
+		/>
+		<figcaption><Credit media={pagina} /></figcaption>
+	</figure>
 
-	<section class="soneto">
-		<figure class="pagina">
-			<img
-				src={pagina.src}
-				alt="El soneto «Dulce soñar y dulce congoxarme» en la edición de Barcelona de 1543, folio LIIII vuelto"
-				width={pagina.width}
-				height={pagina.height}
-				loading="lazy"
-			/>
-			<figcaption><Credit media={pagina} /></figcaption>
-		</figure>
-
-		<div class="texto">
-			<PoemPlayer
-				{versos}
-				{tiempos}
-				estrofas={[3, 7, 10]}
-				audio={asset('media/audio/dulce-sonar.m4a' as Parameters<typeof asset>[0])}
-			/>
-			<p class="fuente caption">
-				<i>Las obras de Boscán y algunas de Garcilasso de la Vega</i>, Barcelona, Carles Amorós,
-				1543, f. LIIII v. Texto con grafía modernizada.
-			</p>
-		</div>
-	</section>
-</MuestraChrome>
+	<div class="texto">
+		<PoemPlayer
+			{versos}
+			{tiempos}
+			estrofas={[3, 7, 10]}
+			audio={asset('media/audio/dulce-sonar.m4a' as Parameters<typeof asset>[0])}
+		/>
+		<p class="fuente caption">
+			<i>Las obras de Boscán y algunas de Garcilasso de la Vega</i>, Barcelona, Carles Amorós, 1543,
+			f. LIIII v. Texto con grafía modernizada.
+		</p>
+	</div>
+</section>
 
 <style>
 	.soneto {
@@ -117,6 +114,7 @@
 	@media (min-width: 64rem) {
 		.soneto {
 			grid-template-columns: 2fr 3fr;
+			min-height: 100svh;
 		}
 
 		.pagina {

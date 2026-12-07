@@ -1,19 +1,27 @@
 <!--
-	Barra fija de toda la web: el título lleva al principio y «Índice» abre la lista de
-	recorridos para saltar de uno a otro. La lectura normal sigue el scroll y el «Siguiente»
-	del final de cada recorrido.
+	Barra fija de toda la web: el título lleva al principio y «Índice» abre las secciones
+	del recorrido para saltar a cualquiera de ellas dentro del mismo scroll.
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
-	import { muestras } from '#lib/content/muestras.ts';
+	import { secciones, type Seccion } from '#lib/content/secciones.ts';
 
 	let dialog: HTMLDialogElement;
 	let abierto = $state(false);
+	let actual = $state<Seccion | undefined>();
 
-	const actual = $derived(page.route.id);
+	/** La sección que se está leyendo: la última cuyo comienzo ya ha pasado por la pantalla */
+	function seccionActual() {
+		let ultima: Seccion | undefined;
+		for (const s of secciones) {
+			const el = document.getElementById(s.id);
+			if (el && el.getBoundingClientRect().top <= innerHeight * 0.6) ultima = s.id;
+		}
+		return ultima;
+	}
 
 	function abrir() {
+		actual = seccionActual();
 		dialog.showModal();
 		abierto = true;
 	}
@@ -34,25 +42,24 @@
 <dialog
 	bind:this={dialog}
 	class="indice"
-	aria-label="Índice de recorridos"
+	aria-label="Índice"
 	onclose={() => (abierto = false)}
 	onclick={(e) => e.target === dialog && cerrar()}
 >
 	<div class="panel">
 		<button class="cerrar label" onclick={cerrar}>Cerrar</button>
 		<ol>
-			{#each muestras as m (m.slug)}
-				{@const ruta = `/${m.slug}`}
+			{#each secciones as s (s.id)}
 				<li>
 					<a
-						href={resolve(`/${m.slug}`)}
-						aria-current={actual === ruta ? 'page' : undefined}
+						href="{resolve('/')}#{s.id}"
+						aria-current={actual === s.id ? 'location' : undefined}
 						onclick={cerrar}
 					>
-						<span class="numero antigua">{m.numero}</span>
+						<span class="numero antigua">{s.numero}</span>
 						<span class="texto">
-							<span class="nombre">{m.titulo}</span>
-							<span class="resumen">{m.resumen}</span>
+							<span class="nombre">{s.titulo}</span>
+							<span class="resumen">{s.resumen}</span>
 						</span>
 					</a>
 				</li>
@@ -70,10 +77,26 @@
 		justify-content: space-between;
 		align-items: baseline;
 		gap: var(--space-s);
-		padding: var(--space-s) var(--gutter);
+		padding: var(--space-s) var(--gutter) var(--space-m);
 		color: var(--night-ink);
-		mix-blend-mode: difference;
 		pointer-events: none;
+	}
+
+	/* Fondo difuminado bajo el título y el índice: desenfoca y oscurece lo que pasa por
+	   detrás y se desvanece hacia abajo, sin línea de corte. */
+	.bar::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 -0.5rem;
+		z-index: -1;
+		background: linear-gradient(
+			to bottom,
+			color-mix(in oklab, var(--night) 60%, transparent),
+			color-mix(in oklab, var(--night) 25%, transparent)
+		);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		mask-image: linear-gradient(to bottom, black 55%, transparent);
 	}
 
 	.bar > * {
@@ -175,7 +198,7 @@
 	}
 
 	ol a:hover .nombre,
-	[aria-current='page'] .nombre {
+	[aria-current='location'] .nombre {
 		color: var(--rubric);
 	}
 </style>
