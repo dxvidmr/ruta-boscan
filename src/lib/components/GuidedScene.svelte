@@ -4,7 +4,7 @@
 	puede flotar sobre cualquiera de los dos.
 -->
 <script lang="ts" module>
-	import type { Focus } from './FocusImage.svelte';
+	import type { Focus, Resalte } from './FocusImage.svelte';
 	import type { Nivel } from './Certeza.svelte';
 	import type { MediaKey } from '#lib/content/media.ts';
 	import type { Vista } from '#lib/content/lugares.ts';
@@ -23,6 +23,10 @@
 		texto: string;
 		/** Cita literal de la fuente, en letra antigua */
 		cita?: string;
+		/** Zonas de la imagen subrayadas en este paso */
+		resaltes?: Resalte[];
+		/** Enlace para seguir leyendo, al pie de la tarjeta */
+		enlace?: { href: string; texto: string };
 		certeza?: Nivel;
 	};
 </script>
@@ -110,6 +114,7 @@
 					fit={e.fit}
 					focus={(e.propio && actual.focus) || { x: 0.5, y: 0.5, z: 1 }}
 					offset={align === 'right' ? -0.2 : align === 'left' ? 0.2 : 0}
+					resaltes={(e.propio && actual.resaltes) || []}
 				/>
 			</div>
 		{/each}
@@ -162,6 +167,11 @@
 		{#if p.cita}<blockquote class="antigua">«{p.cita}»</blockquote>{/if}
 		<p>{p.texto}</p>
 		{#if p.certeza}<Certeza nivel={p.certeza} />{/if}
+		{#if p.enlace}
+			<!-- Enlace externo: no pasa por resolve() -->
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+			<a class="enlace" href={p.enlace.href} target="_blank" rel="noopener">{p.enlace.texto}</a>
+		{/if}
 	{/snippet}
 </Scrolly>
 
@@ -234,6 +244,24 @@
 
 	:global(.dark) blockquote {
 		color: #e08a72;
+	}
+
+	.enlace {
+		display: inline-block;
+		margin-top: var(--space-xs);
+		font-family: var(--font-sans);
+		font-size: var(--text-xs);
+		letter-spacing: 0.02em;
+		color: var(--rubric);
+		text-underline-offset: 0.2em;
+	}
+
+	:global(.dark) .enlace {
+		color: #e08a72;
+	}
+
+	.enlace::after {
+		content: ' ↗';
 	}
 
 	p + :global(.certeza) {

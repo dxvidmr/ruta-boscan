@@ -188,11 +188,17 @@
 		},
 		{
 			imagen: 'privilegio1543',
-			focus: { x: 0.45, y: 0.48, z: 2.6 },
+			// El nombre queda a la derecha, lejos de la tarjeta, y se subraya
+			focus: { x: 0.27, y: 0.47, z: 2.1, libre: true },
+			resaltes: [{ x: 0.055, y: 0.457, w: 0.43, h: 0.027 }],
 			titulo: 'Ana Girón de Rebolledo',
 			cita: 'por parte de vos doña Anna Girón de Rebolledo, viuda del quondam Juan Boscán, caballero de Barcelona',
 			texto:
-				'Fue ella quien pidió el privilegio para imprimir la obra de su marido. El documento, fechado en Madrid el 18 de febrero de 1543, se imprimió al comienzo del libro.'
+				'Fue ella quien pidió el privilegio para imprimir la obra de su marido. El documento, fechado en Madrid el 18 de febrero de 1543, se imprimió al comienzo del libro.',
+			enlace: {
+				href: 'https://historia-hispanica.rah.es/biografias/52517-ana-giron-de-rebolledo',
+				texto: 'Su biografía en el Diccionario Biográfico de la Real Academia de la Historia'
+			}
 		},
 		{
 			imagen: 'soneto1543',
