@@ -4,7 +4,7 @@
 	puede flotar sobre cualquiera de los dos.
 -->
 <script lang="ts" module>
-	import type { Focus, Resalte } from './FocusImage.svelte';
+	import type { Etiqueta, Focus, Resalte } from './FocusImage.svelte';
 	import type { Nivel } from './Certeza.svelte';
 	import type { MediaKey } from '#lib/content/media.ts';
 	import type { Vista } from '#lib/content/lugares.ts';
@@ -30,6 +30,8 @@
 		cita?: string;
 		/** Zonas de la imagen subrayadas en este paso */
 		resaltes?: Resalte[];
+		/** Rótulos con línea sobre edificios de la imagen */
+		etiquetas?: Etiqueta[];
 		/** El texto va directamente sobre el fondo (una zona oscura de la imagen), sin tarjeta */
 		sinTarjeta?: boolean;
 		/** Enlace para seguir leyendo, al pie de la tarjeta */
@@ -138,6 +140,7 @@
 					focus={(e.propio && actual.focus) || { x: 0.5, y: 0.5, z: 1 }}
 					offset={align === 'right' ? -0.2 : align === 'left' ? 0.2 : 0}
 					resaltes={(e.propio && actual.resaltes) || []}
+					etiquetas={(e.propio && actual.etiquetas) || []}
 				/>
 			</div>
 		{/each}

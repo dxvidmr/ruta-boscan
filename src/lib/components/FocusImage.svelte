@@ -11,6 +11,11 @@
 	export type Focus = { x: number; y: number; z: number; libre?: boolean };
 	/** Zona de la imagen (fracciones 0–1) que se subraya como con rotulador */
 	export type Resalte = { x: number; y: number; w: number; h: number };
+	/**
+	 * Rótulo con línea sobre un punto de la imagen (x, y). El texto se coloca a la altura
+	 * `texto` (también fracción de la imagen), encima o debajo del punto.
+	 */
+	export type Etiqueta = { x: number; y: number; texto: number; nombre: string };
 </script>
 
 <script lang="ts">
@@ -23,7 +28,8 @@
 		fit = 'contain',
 		duration = 1600,
 		offset = 0,
-		resaltes = []
+		resaltes = [],
+		etiquetas = []
 	}: {
 		src: string;
 		alt: string;
@@ -38,6 +44,8 @@
 		offset?: number;
 		/** Zonas subrayadas; se pintan al terminar el zoom */
 		resaltes?: Resalte[];
+		/** Rótulos con línea; aparecen al terminar el zoom */
+		etiquetas?: Etiqueta[];
 	} = $props();
 
 	let cw = $state(0);
@@ -102,6 +110,19 @@
 					style:height="{r.h * 100}%"
 				></span>
 			{/each}
+			{#each etiquetas as e (e.nombre)}
+				{@const abajo = e.texto > e.y}
+				<span
+					class="etiqueta"
+					class:abajo
+					style:left="{e.x * 100}%"
+					style:top="{Math.min(e.y, e.texto) * 100}%"
+					style:height="{Math.abs(e.y - e.texto) * 100}%"
+					style:--z={focus.z}
+				>
+					<span class="nombre">{e.nombre}</span>
+				</span>
+			{/each}
 		</div>
 	{/if}
 </div>
@@ -142,6 +163,67 @@
 		animation: pintar 900ms var(--ease-out) var(--retardo) both;
 	}
 
+	/* Línea fina desde el edificio hasta el rótulo. El texto no crece con el zoom. */
+	.etiqueta {
+		position: absolute;
+		width: 0;
+		border-left: 1px solid color-mix(in oklab, var(--ink) 80%, transparent);
+		/* Bajo la portada (--intro, de Scrolly) no se ven: aparecen con la primera tarjeta */
+		opacity: clamp(0, (var(--intro, 1) - 0.55) * 3, 1);
+		animation: aparecer 700ms var(--ease-out) var(--retardo) both;
+		pointer-events: none;
+	}
+
+	.etiqueta::after {
+		content: '';
+		position: absolute;
+		left: -3.5px;
+		bottom: -3.5px;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--rubric);
+		box-shadow: 0 0 0 1.5px var(--paper);
+	}
+
+	.etiqueta.abajo::after {
+		top: -3.5px;
+		bottom: auto;
+	}
+
+	.nombre {
+		position: absolute;
+		bottom: 100%;
+		left: 0;
+		translate: -50% 0;
+		padding-bottom: 0.3rem;
+		scale: calc(1 / var(--z));
+		transform-origin: center bottom;
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		white-space: nowrap;
+		color: var(--ink);
+		text-shadow:
+			0 0 3px var(--paper),
+			0 0 8px var(--paper),
+			0 0 14px var(--paper);
+	}
+
+	.abajo .nombre {
+		top: 100%;
+		bottom: auto;
+		padding: 0.3rem 0 0;
+		transform-origin: center top;
+	}
+
+	@keyframes aparecer {
+		from {
+			opacity: 0;
+		}
+	}
+
 	@keyframes pintar {
 		from {
 			transform: scaleX(0);
@@ -153,7 +235,8 @@
 			transition-duration: 0ms !important;
 		}
 
-		.resalte {
+		.resalte,
+		.etiqueta {
 			animation: none;
 		}
 	}

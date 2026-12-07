@@ -14,6 +14,14 @@
 			imagen: 'wyngaerde',
 			fit: 'cover',
 			focus: { x: 0.53, y: 0.5, z: 1 },
+			// Montjuïc, las Drassanes y Santa Maria del Mar llevan rótulo del propio Wyngaerde;
+			// la Llotja también («La lonja»).
+			// REVISAR: identificación de la catedral (las dos torres del centro)
+			etiquetas: [
+				{ nombre: 'Catedral', x: 0.521, y: 0.27, texto: 0.1 },
+				{ nombre: 'Santa Maria del Mar', x: 0.584, y: 0.33, texto: 0.13 },
+				{ nombre: 'Llotja', x: 0.527, y: 0.5, texto: 0.64 }
+			],
 			titulo: 'Barcelona, ciudad del Renacimiento',
 			texto:
 				'En tiempos de Boscán, Barcelona tenía varias imprentas, libreros en la calle de la Llibreteria y un puerto con barcos que iban y venían de Italia. Anton van den Wyngaerde dibujó esta vista en 1563, veintiún años después de la muerte del poeta.'
