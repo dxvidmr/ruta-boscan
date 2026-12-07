@@ -124,6 +124,40 @@
 		},
 		{
 			mapa: {
+				...vistaDe(lugar('portaferrissa')),
+				pitch: 0,
+				bearing: 0,
+				zoom: 17,
+				plano: 1,
+				calles: 0.5
+			},
+			titulo: 'La Casa Gralla',
+			// REVISAR: fecha de construcción (primera mitad del siglo XVI) y del derribo
+			texto:
+				'En la calle de la Portaferrissa se levantaba la Casa Gralla, un palacio renacentista que se derribó en el siglo XIX.'
+		},
+		{
+			mapa: {
+				...vistaDe(lugar('portaferrissa')),
+				pitch: 0,
+				bearing: 0,
+				zoom: 17,
+				plano: 1,
+				calles: 0.5
+			},
+			documento: 'casaGralla',
+			texto:
+				'De las casas de Boscán no ha quedado ninguna imagen. La Casa Gralla sirve para hacerse una idea de cómo era la casa de una familia noble en la Barcelona de entonces. Así era su fachada hacia 1850.'
+		},
+		{
+			imagen: 'casaGralla',
+			focus: { x: 0.47, y: 0.74, z: 2 },
+			// REVISAR: descripción de la portada
+			texto:
+				'La puerta se abría bajo un arco de medio punto enmarcado por columnas, y sobre ella se levantaba un gran relieve con escudos. Las ventanas repetían la misma decoración tallada en piedra.'
+		},
+		{
+			mapa: {
 				...vistaDe(lugar('llibreteria')),
 				pitch: 0,
 				bearing: 0,
@@ -134,34 +168,19 @@
 			titulo: 'La Llibreteria',
 			texto: lugar('llibreteria').texto
 		},
+
+		// El libro de 1543: la portada aparece primero sobre el mapa, en la misma calle
 		{
+			ancla: 'libro',
 			mapa: {
-				...vistaDe(lugar('portaferrissa')),
+				...vistaDe(lugar('llibreteria')),
 				pitch: 0,
 				bearing: 0,
-				zoom: 16.8,
+				zoom: 16.4,
 				plano: 1,
 				calles: 0.5
 			},
-			documento: 'casaGralla',
-			titulo: 'La Casa Gralla',
-			// REVISAR: fecha de construcción (primera mitad del siglo XVI) y del derribo
-			texto:
-				'De las casas de Boscán no ha quedado ninguna imagen. Para hacerse una idea de cómo era una casa noble de la Barcelona de entonces sirve la Casa Gralla, un palacio renacentista de la calle de la Portaferrissa que se derribó en el siglo XIX.'
-		},
-		{
-			imagen: 'casaGralla',
-			focus: { x: 0.47, y: 0.74, z: 2 },
-			// REVISAR: descripción de la portada
-			texto:
-				'La puerta se abría bajo un arco de medio punto enmarcado por columnas, y sobre ella se levantaba un gran relieve con escudos. Las ventanas repetían la misma decoración tallada en piedra.'
-		},
-
-		// El libro de 1543
-		{
-			ancla: 'libro',
-			imagen: 'portada1543',
-			focus: { x: 0.5, y: 0.5, z: 1 },
+			documento: 'portada1543',
 			titulo: 'Las obras, 1543',
 			// REVISAR: el convenio de 27 de marzo de 1542 (Joan Bages y los Amorós) y si Boscán intervino
 			texto:

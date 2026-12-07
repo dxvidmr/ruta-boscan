@@ -170,7 +170,8 @@
 		position: absolute;
 		inset: 0;
 		opacity: 0;
-		transition: opacity var(--duration-slow) var(--ease-out);
+		/* Más lento que el resto de la interfaz: el cambio de fondo no debe notarse como un corte */
+		transition: opacity calc(var(--duration-slow) * 1.6) var(--ease-in-out);
 	}
 
 	.layer.visible {

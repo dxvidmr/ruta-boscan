@@ -15,6 +15,8 @@ export type Lugar = {
 	 * de un punto. Nombres tal como figuran en OpenStreetMap.
 	 */
 	trazado?: string[];
+	/** Si se conoce el punto, se marca aunque la calle también lleve trazado */
+	exacto?: boolean;
 	/** Marcadores que se muestran en este paso */
 	escala: 'mediterraneo' | 'ciudad';
 };
@@ -129,8 +131,8 @@ export const lugares: Lugar[] = [
 		escala: 'ciudad',
 		// REVISAR: qué tramos actuales correspondían a la Llibreteria del siglo XVI
 		trazado: ['Baixada de la Llibreteria', 'Carrer de la Llibreteria'],
-		texto:
-			'La calle de la Llibreteria debe su nombre a los libreros que tenían allí sus tiendas. Las direcciones de los talleres de imprenta de la época no están verificadas.',
+		texto: 'La calle de la Llibreteria debe su nombre a los libreros que tenían allí sus tiendas.',
+		// REVISAR: ubicación de los talleres de imprenta de la época (no verificada)
 		certeza: 'ilustrativo'
 	},
 	{
@@ -150,6 +152,8 @@ export const lugares: Lugar[] = [
 		// Número 13 actual, según OpenStreetMap
 		// REVISAR: fuente que sitúa la casa en el número 13 y si la numeración de entonces coincide
 		coord: [2.1807, 41.3852],
+		exacto: true,
+		trazado: ['Carrer de Montcada'],
 		zoom: 17.4,
 		pitch: 55,
 		bearing: 20,

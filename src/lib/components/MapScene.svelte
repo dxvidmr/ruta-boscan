@@ -173,7 +173,9 @@
 			};
 			for (const c of ciudades) crear(c.nombre, c.coord, 'mediterraneo', c.nombre);
 			// Solo llevan punto los lugares cuya posición se conoce; los demás se marcan por la calle
-			for (const l of lugares.filter((l) => l.escala === 'ciudad' && l.zoom > 16 && !l.trazado))
+			for (const l of lugares.filter(
+				(l) => l.escala === 'ciudad' && l.zoom > 16 && (!l.trazado || l.exacto)
+			))
 				crear(l.nombre, l.coord, 'ciudad', l.id);
 		});
 		return () => {
