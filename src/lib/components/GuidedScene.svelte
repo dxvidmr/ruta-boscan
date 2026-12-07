@@ -483,26 +483,20 @@
 
 	/* En pantallas estrechas las tarjetas suben por abajo: la cartela va arriba, bajo la cabecera */
 	@media (max-width: 50rem) {
-		/* El documento, arriba: la tarjeta, al leerla, ocupa la mitad de abajo */
+		/* El documento, arriba: la tarjeta, al leerla, ocupa la parte de abajo */
 		.document,
 		.document.on-left {
-			inset: calc(var(--space-s) * 2 + 3rem) var(--gutter) 50svh;
+			inset: calc(var(--space-s) * 2 + 3rem) var(--gutter) 42svh;
 		}
 
-		/* La miniatura va dentro de la tarjeta: debajo se saldría de la pantalla */
+		/* La miniatura sigue colgando bajo la tarjeta, más pequeña */
 		:global(.card:has(.miniatura)) {
-			margin-bottom: 0;
+			margin-bottom: 11.5rem;
 		}
 
 		.miniatura {
-			position: static;
-			width: 55%;
-			margin-top: var(--space-s);
-			rotate: -1.5deg;
-		}
-
-		.miniatura figcaption {
-			color: var(--night-ink-soft);
+			left: var(--space-s);
+			width: min(12rem, 65%);
 		}
 
 		.mezcla {

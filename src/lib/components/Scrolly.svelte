@@ -254,10 +254,27 @@
 		}
 	}
 
+	/* En el móvil, la misma composición que en escritorio a escala: tarjeta estrecha a un
+	   lado y letra más pequeña, para que la imagen siga mandando */
 	@media (max-width: 40rem) {
+		.step,
+		.right .step,
+		.center .step {
+			justify-content: flex-start;
+		}
+
+		.right .step {
+			justify-content: flex-end;
+		}
+
 		.card {
-			max-width: none;
-			padding: var(--space-s) var(--space-m);
+			--text-base: 0.9375rem;
+			--text-lg: 1.0625rem;
+			--text-xl: 1.25rem;
+			max-width: 84%;
+			padding: var(--space-xs) var(--space-s);
+			font-size: var(--text-base);
+			line-height: 1.45;
 		}
 
 		/* En el móvil el texto pasa por encima del documento: necesita su fondo */

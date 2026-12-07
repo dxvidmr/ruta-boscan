@@ -208,7 +208,7 @@
 		const padding =
 			ancho > 800
 				? { top: 0, bottom: 0, right: 0, left: Math.min(ancho * 0.38, 30 * 16) }
-				: { top: 64, left: 0, right: 0, bottom: alto * 0.55 };
+				: { top: 64, left: 0, right: 0, bottom: alto * 0.42 };
 		// Las vistas del Mediterráneo están pensadas para unos 800 px libres de ancho: en
 		// pantallas más estrechas se aleja el zoom para que sigan cabiendo las ciudades (en
 		// móvil, algo más, porque los nombres quedan a la derecha de cada punto).
@@ -216,7 +216,9 @@
 		const ajuste =
 			v.marcadores === 'mediterraneo' && libre > 0
 				? Math.max(-2, Math.min(0, Math.log2(libre / (ancho > 800 ? 800 : 1100))))
-				: 0;
+				: ancho < 640
+					? -0.7 // en el móvil, las calles con algo más de contexto alrededor
+					: 0;
 		const destino = {
 			center: v.centro,
 			zoom: v.zoom + ajuste,
