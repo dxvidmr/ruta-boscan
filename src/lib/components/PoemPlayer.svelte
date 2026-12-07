@@ -75,16 +75,14 @@
 ></audio>
 
 <div class="poema" class:sonando>
-	<div class="control">
-		{#if disponible}
+	{#if disponible}
+		<div class="control">
 			<button onclick={alternar} aria-label={sonando ? 'Pausar lectura' : 'Escuchar el poema'}>
 				<span class="icono" aria-hidden="true">{sonando ? '❚❚' : '▶'}</span>
 				<span>{sonando ? 'Pausar' : 'Escuchar'}</span>
 			</button>
-		{:else}
-			<span class="label">Grabación pendiente</span>
-		{/if}
-	</div>
+		</div>
+	{/if}
 
 	<div class="versos">
 		{#each versos as verso, i (i)}

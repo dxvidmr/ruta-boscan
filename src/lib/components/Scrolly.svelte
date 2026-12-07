@@ -118,9 +118,25 @@
 		opacity: 1;
 	}
 
+	/* Pantallas estrechas: la tarjeta ocupa la parte baja y deja libre el tercio
+	   superior, donde FocusImage coloca el detalle del que habla. */
+	@media (max-width: 50rem) {
+		.step,
+		.right .step,
+		.center .step {
+			justify-content: center;
+			align-items: flex-end;
+		}
+
+		.card {
+			max-width: 32rem;
+		}
+	}
+
 	@media (max-width: 40rem) {
 		.card {
 			max-width: none;
+			padding: var(--space-s) var(--space-m);
 		}
 	}
 </style>

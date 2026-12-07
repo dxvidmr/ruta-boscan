@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T12:00:00Z",
+  "title": "Design System: Boscán y la Barcelona del Renacimiento",
+  "extensions": {
+    "colorMeta": {
+      "rubric": {
+        "role": "primary",
+        "displayName": "Rojo de rúbrica",
+        "canonical": "#9b2f1f"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#f6f3ec"
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Papel hondo",
+        "canonical": "#ece6da"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#1d1b18"
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#57524a"
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Tinta tenue",
+        "canonical": "#8c867b"
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Noche",
+        "canonical": "#12110f"
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Tinta de noche",
+        "canonical": "#ece7dd"
+      },
+      "night-ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta de noche suave",
+        "canonical": "#a9a296"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Títulos de portada y de muestra."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Aperturas de sección y «siguiente muestra»."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de paso en el scrollytelling; poema."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, columna máxima de 36rem."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Pies de imagen, créditos, controles."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Cabecera, nivel de certeza, etiquetas del comparador y «Siguiente»; nunca como ceja sobre un título."
+      },
+      "antigua": {
+        "displayName": "Antigua",
+        "purpose": "Solo citas de época o una portadilla puntual."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tarjeta-paso",
+        "value": "0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.35)",
+        "purpose": "Separa el texto del scrollytelling de la imagen que pasa por debajo."
+      },
+      {
+        "name": "tirador",
+        "value": "0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 0.4)",
+        "purpose": "Control del comparador antes/ahora sobre fotografía."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Transiciones de estado y de encuadre."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Desplazamientos largos."
+      },
+      {
+        "name": "duration-fast",
+        "value": "200ms",
+        "purpose": "Hover y foco."
+      },
+      {
+        "name": "duration",
+        "value": "450ms",
+        "purpose": "Cambios de estado."
+      },
+      {
+        "name": "duration-slow",
+        "value": "900ms",
+        "purpose": "Fundidos de escena y encuadres; 0 con reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "40rem"
+      },
+      {
+        "name": "focus-offset",
+        "value": "800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal sobre papel (abrir facsímil, escuchar).",
+      "html": "<button class=\"ds-btn-primary\">Abrir el facsímil</button>",
+      "css": ".ds-btn-primary { padding: var(--space-xs) var(--space-m); border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font-family: var(--font-sans); font-size: var(--text-sm); letter-spacing: 0.02em; cursor: pointer; transition: background var(--duration-fast) var(--ease-out); } .ds-btn-primary:hover { background: var(--rubric); } .ds-btn-primary:focus-visible { outline: 2px solid var(--rubric); outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón de visor",
+      "kind": "button",
+      "refersTo": "button-night",
+      "description": "Controles sobre noche en el visor de facsímiles.",
+      "html": "<div style=\"background:#12110f;padding:1rem\"><button class=\"ds-btn-night\">Página siguiente</button></div>",
+      "css": ".ds-btn-night { min-width: 2.75rem; height: 2.75rem; padding-inline: var(--space-xs); border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.08); color: var(--night-ink); font-family: var(--font-sans); font-size: var(--text-sm); cursor: pointer; transition: background var(--duration-fast) var(--ease-out); } .ds-btn-night:hover { background: rgb(255 255 255 / 0.16); } .ds-btn-night:focus-visible { outline: 2px solid var(--rubric); outline-offset: 3px; }"
+    },
+    {
+      "name": "Certeza",
+      "kind": "chip",
+      "refersTo": "certeza-badge",
+      "description": "Nivel de certeza: documentado, probable, por comparación, ilustrativo.",
+      "html": "<span class=\"ds-certeza ds-documentado\">Documentado</span> <span class=\"ds-certeza ds-probable\">Probable</span> <span class=\"ds-certeza\">Por comparación</span>",
+      "css": ".ds-certeza { display: inline-flex; align-items: center; gap: 0.5em; margin-right: 1.5em; font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); } .ds-certeza::before { content: ''; width: 0.55em; height: 0.55em; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; } .ds-documentado::before { background: var(--rubric); box-shadow: none; } .ds-probable::before { box-shadow: inset 0 0 0 1.5px var(--rubric); }"
+    },
+    {
+      "name": "Siguiente muestra",
+      "kind": "nav",
+      "description": "Enlace de cierre de cada muestra.",
+      "html": "<a class=\"ds-next\" href=\"#\"><span class=\"ds-next-label\">Siguiente</span><span class=\"ds-next-title\">Las Obras de 1543</span></a>",
+      "css": ".ds-next { display: grid; gap: var(--space-2xs); justify-items: center; padding: var(--space-xl) var(--gutter); text-decoration: none; text-align: center; color: var(--ink); } .ds-next-label { font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); } .ds-next-title { font-family: var(--font-serif); font-size: var(--text-2xl); transition: color var(--duration-fast) var(--ease-out); } .ds-next:hover .ds-next-title { color: var(--rubric); } .ds-next:focus-visible { outline: 2px solid var(--rubric); outline-offset: 3px; }"
+    },
+    {
+      "name": "Crédito",
+      "kind": "custom",
+      "description": "Línea de cartela bajo cada imagen.",
+      "html": "<p class=\"ds-credit\">Vista de Barcelona · Anton van den Wyngaerde, 1563 · <a href=\"#\">Wikimedia Commons</a> · Dominio público</p>",
+      "css": ".ds-credit { font-family: var(--font-sans); font-size: var(--text-sm); line-height: 1.3; color: var(--ink-soft); } .ds-credit a { color: inherit; text-underline-offset: 0.2em; } .ds-credit a:hover { text-decoration-color: var(--rubric); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La sala de exposición",
+    "overview": "La web se comporta como una sala de museo contemporáneo: paredes neutras de papel, la luz puesta sobre la pieza y cartelas discretas al lado. Las protagonistas son las fuentes y la interfaz se retira hasta que hace falta. Cuando una pieza entra en escena, la sala se oscurece: la imagen a sangre sobre fondo de noche, como una vitrina iluminada.",
+    "keyCharacteristics": [
+      "Papel y tinta con un único acento rojo de rúbrica.",
+      "Escenas de imagen en oscuro; texto en claro.",
+      "Sin líneas, cajas ni sombras decorativas; el espacio separa.",
+      "Rótulos tipo cartela: sans pequeña, versalitas espaciadas.",
+      "La certeza de cada afirmación siempre visible."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "El rojo de rúbrica es el único color con tono. No se añaden segundos acentos: la jerarquía se hace con tinta, tamaño y espacio.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vitrine Rule",
+        "body": "Una imagen protagonista va sobre noche, a sangre; el papel es para leer.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cartela Rule",
+        "body": "Lo que rotula, numera o acredita va en la sans pequeña; lo que se lee, en Garamond. Nunca al revés.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Nada de rótulos pequeños encima de los títulos («Una web documental», «Muestra III», «Visor libre»): el título se sostiene solo. Un rótulo sobre un título solo se admite si da información que el lector necesita y que no está en el título.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rare Antigua Rule",
+        "body": "IM Fell English solo para citas de época o una portadilla; nunca para interfaz, texto corrido ni más de un momento por pantalla.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Wall Rule",
+        "body": "Las superficies son planas; una sombra solo existe si separa texto legible de una imagen en movimiento.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do tomar todo valor de src/lib/styles/tokens.css; los componentes no inventan colores ni medidas.",
+      "Do poner la imagen protagonista sobre noche (#12110f) y el texto de lectura sobre papel (#f6f3ec).",
+      "Do acompañar cada imagen de su crédito y cada afirmación dudosa de su nivel de certeza.",
+      "Do respetar prefers-reduced-motion: las duraciones del sistema pasan a 0.",
+      "Do separar con espacio antes que con líneas."
+    ],
+    "donts": [
+      "Don't usar pastiche medieval: pergaminos, bordes quemados, letras góticas, ornamentos de fantasía histórica.",
+      "Don't usar lenguaje de web turística: tarjetas de atracciones, iconos de colores, estética de guía comercial.",
+      "Don't usar recursos de plantilla SaaS: degradados, tarjetas con sombra, botones grandes redondeados, hero genérico.",
+      "Don't dar aspecto de portal institucional: cabeceras con logos, menús densos.",
+      "Don't añadir un segundo color de acento ni usar el rojo de rúbrica como fondo de grandes superficies.",
+      "Don't usar IM Fell English en interfaz o en texto corrido.",
+      "Don't poner cejas (rótulos en versalitas) encima de los títulos salvo que sean imprescindibles."
+    ]
+  }
+}

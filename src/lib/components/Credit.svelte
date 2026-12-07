@@ -15,7 +15,5 @@
 <style>
 	.credit {
 		font-size: var(--text-xs);
-		color: inherit;
-		opacity: 0.65;
 	}
 </style>

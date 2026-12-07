@@ -32,10 +32,14 @@ desconocido de su servidor. Debe funcionar sin configurar nada y seguir funciona
 - Tipografías: EB Garamond (texto), Open Sans (rótulos, pies, interfaz), IM Fell English (`.antigua`)
   solo para momentos puntuales de «letra de imprenta antigua».
 - Papel `--paper`, tinta `--ink` y un único acento, el rojo de rúbrica `--rubric`. Escenas de imagen en oscuro.
+- Sin cejas (rótulos pequeños sobre los títulos) salvo que sean imprescindibles. Ver `DESIGN.md`.
 
 ## Rigor
 
 - Toda imagen se registra en `src/lib/content/media.ts` con autor, fecha, fuente y licencia.
 - Distinguir siempre lo documentado, lo probable y lo comparable (`Certeza.svelte`).
-- Los textos de la demo son provisionales: no inventar datos históricos; ante la duda, formular con cautela
-  y marcarlo para revisión por los investigadores.
+- Los textos visibles se escriben como definitivos: nada de «la demo», «podría», «más adelante» ni notas de
+  producción. Prosa natural de divulgación, sin tics de escritura de IA (fórmulas «no solo… sino»,
+  tríadas, dos puntos efectistas, frases de relleno).
+- No inventar datos históricos: ante la duda, formular con cautela y dejar un comentario `// REVISAR:` en el
+  código para los investigadores, nunca en el texto visible.

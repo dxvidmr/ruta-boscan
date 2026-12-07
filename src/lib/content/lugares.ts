@@ -24,22 +24,13 @@ export const ciudades: { nombre: string; coord: [number, number] }[] = [
 
 export const lugares: Lugar[] = [
 	{
-		id: 'mediterraneo',
-		nombre: 'Un mundo mediterráneo',
-		coord: [7.5, 41],
-		zoom: 4.3,
-		escala: 'mediterraneo',
-		texto:
-			'Las relaciones de Boscán llevan de Barcelona a Valencia, Granada, Nápoles o Venecia. El mapa solo viaja cuando el relato lo justifica, precisando siempre la naturaleza de cada vínculo.'
-	},
-	{
 		id: 'ciutat-vella',
 		nombre: 'La ciudad de Boscán',
 		coord: [2.1768, 41.3828],
 		zoom: 15.4,
 		escala: 'ciudad',
 		texto:
-			'Dentro de las murallas, unas pocas calles concentran casi todo lo que sabemos de su vida en Barcelona.'
+			'Casi todo lo que sabemos de Boscán en Barcelona se concentra en unas pocas calles de la ciudad vieja. El plano es el actual.'
 	},
 	{
 		id: 'lledo-regomir',
@@ -50,7 +41,7 @@ export const lugares: Lugar[] = [
 		bearing: -20,
 		escala: 'ciudad',
 		texto:
-			'Residencias, relaciones familiares y patrimonio. La documentación permite situar a la familia en la zona; la localización exacta de las casas sigue en discusión.',
+			'Los documentos sitúan a la familia Boscán entre la calle Lledó y la de Regomir. No se sabe con seguridad dónde estaba cada casa.',
 		certeza: 'probable'
 	},
 	{
@@ -61,7 +52,8 @@ export const lugares: Lugar[] = [
 		pitch: 50,
 		bearing: 10,
 		escala: 'ciudad',
-		texto: 'La parroquia del barrio: geografía parroquial y vínculos familiares de la zona.'
+		// REVISAR: que Lledó y Regomir pertenecían a esta parroquia
+		texto: 'Sant Just i Pastor era la parroquia de las calles Lledó y Regomir.'
 	},
 	{
 		id: 'centelles',
@@ -72,7 +64,7 @@ export const lugares: Lugar[] = [
 		bearing: 30,
 		escala: 'ciudad',
 		texto:
-			'Una residencia señorial de comienzos del siglo XVI. Su patio sirve para imaginar, por comparación, cómo pudieron ser las casas del círculo de Boscán.',
+			'El Palau Centelles es una casa señorial de comienzos del siglo XVI que conserva su patio. Nada lo relaciona con Boscán. Es un ejemplo de cómo eran las casas de las familias de su posición.',
 		certeza: 'comparable'
 	},
 	{
@@ -84,7 +76,7 @@ export const lugares: Lugar[] = [
 		bearing: -10,
 		escala: 'ciudad',
 		texto:
-			'Ejemplo de reformas y continuidad de la arquitectura doméstica. No todo lo que hoy se ve pertenece a la misma fase.',
+			'La Casa de l’Ardiaca reúne obras de épocas muy distintas, y no todo lo que hoy se ve es del siglo XVI.',
 		certeza: 'comparable'
 	},
 	{
@@ -96,7 +88,7 @@ export const lugares: Lugar[] = [
 		bearing: 0,
 		escala: 'ciudad',
 		texto:
-			'El comercio del libro y la geografía editorial de la ciudad, sin asignar talleres a direcciones que no estén verificadas.',
+			'La calle de la Llibreteria debe su nombre a los libreros que tenían allí sus tiendas. Las direcciones de los talleres de imprenta de la época no están verificadas.',
 		certeza: 'ilustrativo'
 	},
 	{
@@ -107,8 +99,7 @@ export const lugares: Lugar[] = [
 		pitch: 50,
 		bearing: -30,
 		escala: 'ciudad',
-		texto:
-			'Aquí se levantaba la Casa Gralla, un palacio renacentista derribado en el siglo XIX. Lo recuperamos en la muestra IV.'
+		texto: 'En esta calle estaba la Casa Gralla, un palacio renacentista derribado en el siglo XIX.'
 	},
 	{
 		id: 'montcada',
@@ -119,7 +110,7 @@ export const lugares: Lugar[] = [
 		bearing: 20,
 		escala: 'ciudad',
 		texto:
-			'Otra residencia mencionada en la bibliografía, y una calle de palacios que ofrece patios y galerías para grabar.',
+			'La bibliografía menciona otra residencia de Boscán en la calle Montcada, en el barrio de la Ribera.',
 		certeza: 'probable'
 	}
 ];

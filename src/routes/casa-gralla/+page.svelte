@@ -4,7 +4,6 @@
 	import GuidedScene, { type Paso } from '#lib/components/GuidedScene.svelte';
 	import CompareSlider from '#lib/components/CompareSlider.svelte';
 	import Credit from '#lib/components/Credit.svelte';
-	import Certeza from '#lib/components/Certeza.svelte';
 	import { getMedia } from '#lib/content/media.ts';
 
 	const gralla = getMedia('casaGralla');
@@ -15,7 +14,8 @@
 			focus: { x: 0.5, y: 0.5, z: 1 },
 			titulo: 'Un palacio en la Portaferrissa',
 			texto:
-				'La Casa Gralla fue una de las grandes residencias renacentistas de Barcelona. Fue derribada en el siglo XIX; la conocemos por fotografías, dibujos y piezas que se conservaron.',
+				// REVISAR: fecha exacta del derribo y piezas conservadas
+				'La fotografía, de hacia 1850, muestra la fachada pocos años antes del derribo.',
 			certeza: 'documentado'
 		},
 		{
@@ -23,33 +23,31 @@
 			focus: { x: 0.64, y: 0.5, z: 2.4 },
 			titulo: 'Las ventanas',
 			texto:
-				'Marcos esculpidos con frontones y remates de gusto renacentista: la fachada mostraba el prestigio de la familia hacia la calle.'
+				'Los marcos de las ventanas, con frontones y remates esculpidos, son de gusto renacentista.'
 		},
 		{
 			imagen: 'casaGralla',
 			focus: { x: 0.47, y: 0.8, z: 2.6 },
 			titulo: 'La portada',
-			texto:
-				'El acceso daba paso a un patio, hoy desaparecido. Lo que no podemos ver lo explicaremos con testimonios gráficos y descripciones, sin presentarlo como una reconstrucción exacta.'
+			texto: 'La puerta daba a un patio que desapareció con el resto del edificio.'
 		}
 	];
 </script>
 
 <MuestraChrome slug="casa-gralla">
-	<MuestraIntro numero="IV" titulo="Una casa desaparecida">
-		Partir de una calle actual y recuperar la imagen de un edificio renacentista a través de los
-		testimonios anteriores a su demolición.
+	<MuestraIntro titulo="Una casa desaparecida">
+		En la calle de la Portaferrissa se levantaba uno de los palacios renacentistas de Barcelona. Lo
+		derribaron en el siglo XIX y hoy lo conocemos sobre todo por fotografías.
 	</MuestraIntro>
 
 	<GuidedScene {pasos} />
 
 	<section class="comparar">
 		<header>
-			<p class="label">Antes y ahora</p>
 			<h2>El mismo punto de vista</h2>
 			<p>
-				Desliza para pasar de la fotografía histórica a la calle de hoy. Encuadrar la foto actual
-				desde el mismo lugar convierte la comparación en una forma de leer la ciudad.
+				Desliza para pasar de la fotografía de hacia 1850 a la calle de hoy, vista desde el mismo
+				sitio.
 			</p>
 		</header>
 
@@ -61,13 +59,12 @@
 		>
 			{#snippet pendiente()}
 				<span class="label">Fotografía pendiente</span>
-				<p>La calle de la Portaferrissa hoy, tomada desde el mismo punto de vista.</p>
+				<p>La calle de la Portaferrissa, hoy.</p>
 			{/snippet}
 		</CompareSlider>
 
 		<div class="pie">
 			<Credit media={gralla} />
-			<Certeza nivel="documentado" />
 		</div>
 	</section>
 </MuestraChrome>

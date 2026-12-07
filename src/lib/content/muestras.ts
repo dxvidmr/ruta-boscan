@@ -1,41 +1,39 @@
-/** Las muestras de la demo, en el orden en que se presentan. */
+/**
+ * Los recorridos de la web, en el orden en que se leen. El primero es la portada: la web
+ * empieza contando Barcelona desde el mar y cada recorrido lleva al siguiente.
+ */
 export const muestras = [
 	{
-		slug: 'vista-1563',
+		slug: '',
 		numero: 'I',
 		titulo: 'Barcelona desde el mar',
-		resumen:
-			'Recorrer la vista de Wyngaerde como un travelling y compararla con otras imágenes de la ciudad.',
-		recurso: 'Panorámica histórica guiada'
+		resumen: 'La vista de Wyngaerde de 1563 y los lazos de Barcelona con Italia.'
 	},
 	{
 		slug: 'lugares',
 		numero: 'II',
 		titulo: 'Los lugares de Boscán',
-		resumen: 'De la calle Lledó a la Llibreteria: un mapa que se mueve con la narración.',
-		recurso: 'Mapa vinculado al scroll'
+		resumen: 'Las calles de Barcelona donde vivió Boscán.'
 	},
 	{
 		slug: 'obras-1543',
 		numero: 'III',
 		titulo: 'Un libro de 1543',
 		resumen:
-			'La portada de las Obras de Boscán y Garcilaso, detalle a detalle, y el privilegio que nombra a Ana Girón.',
-		recurso: 'Facsímil ampliable'
+			'La portada y el privilegio de las Obras de Boscán y Garcilaso, impresas en Barcelona tras la muerte del poeta.'
 	},
 	{
 		slug: 'casa-gralla',
 		numero: 'IV',
 		titulo: 'Una casa desaparecida',
-		resumen: 'La Casa Gralla de la Portaferrissa, antes y ahora.',
-		recurso: 'Comparación de imágenes'
+		resumen:
+			'La Casa Gralla, un palacio renacentista de la Portaferrissa derribado en el siglo XIX.'
 	},
 	{
 		slug: 'poema',
 		numero: 'V',
-		titulo: 'Escuchar a Boscán',
-		resumen: 'Un soneto para leer y escuchar, verso a verso.',
-		recurso: 'Texto con audio'
+		titulo: 'Dulce soñar',
+		resumen: 'El soneto «Dulce soñar y dulce congojarme» en la edición de 1543.'
 	}
 ] as const;
 

@@ -6,6 +6,7 @@
 	import '@fontsource/im-fell-english/400-italic.css';
 	import '#lib/styles/tokens.css';
 	import '#lib/styles/base.css';
+	import Navegacion from '#lib/components/Navegacion.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -14,5 +15,7 @@
 <svelte:head>
 	<title>Boscán y la Barcelona del Renacimiento</title>
 </svelte:head>
+
+<Navegacion />
 
 {@render children()}

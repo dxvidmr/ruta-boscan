@@ -95,6 +95,19 @@ const media = {
 		},
 		license: 'Obra en dominio público; reproducción por confirmar'
 	},
+	soneto1543: {
+		file: '/media/obras-1543/soneto-dulce-sonar.jpg',
+		width: 2206,
+		height: 3624,
+		title: 'Las obras de Boscán…, f. LIIII v: soneto «Dulce soñar y dulce congoxarme»',
+		author: 'Barcelona, Carles Amorós',
+		date: '1543',
+		source: {
+			label: 'Boston Public Library, vía Internet Archive',
+			url: 'https://archive.org/details/lasobrasdeboscan00bosc_2/page/n139/mode/1up'
+		},
+		license: 'Obra en dominio público; reproducción por confirmar'
+	},
 	casaGralla: {
 		file: '/media/arquitectura/casa-gralla-1850.jpg',
 		width: 2509,

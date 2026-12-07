@@ -1,55 +1,95 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import { muestras } from '#lib/content/muestras.ts';
+	import GuidedScene, { type Paso } from '#lib/components/GuidedScene.svelte';
+	import Siguiente from '#lib/components/Siguiente.svelte';
 	import { getMedia } from '#lib/content/media.ts';
 
 	const vista = getMedia('wyngaerde');
+
+	// Primer recorrido: Barcelona vista desde el mar, abierta al Mediterráneo y a Italia.
+	const pasos: Paso[] = [
+		{
+			imagen: 'wyngaerde',
+			focus: { x: 0.5, y: 0.5, z: 1 },
+			titulo: 'Barcelona, 1563',
+			texto:
+				'Anton van den Wyngaerde dibujó esta vista de Barcelona en 1563, por encargo de Felipe II. Boscán había muerto en 1542, pero la ciudad que aparece es en buena parte la que él conoció.'
+		},
+		{
+			imagen: 'wyngaerde',
+			focus: { x: 0.14, y: 0.38, z: 3 },
+			titulo: 'Montjuïc',
+			// REVISAR: función de la torre de Montjuïc en estos años
+			texto:
+				'A la izquierda está Montjuïc. En lo alto había una torre de vigía que avisaba con señales de los barcos que se acercaban.'
+		},
+		{
+			imagen: 'wyngaerde',
+			focus: { x: 0.24, y: 0.55, z: 3.2 },
+			titulo: 'La muralla de mar',
+			texto:
+				'Al pie de la montaña quedan las atarazanas, donde se construían las galeras. A partir de ahí, la muralla de mar cerraba la ciudad por el lado de la playa.'
+		},
+		{
+			imagen: 'wyngaerde',
+			focus: { x: 0.55, y: 0.62, z: 2.6 },
+			titulo: 'Hacia Italia',
+			texto:
+				'Delante de la playa hay galeras, naos y barcas de pesca. Desde Barcelona se navegaba a Cerdeña, a Sicilia y a Nápoles, que pertenecían a la misma monarquía.'
+		},
+		{
+			imagen: 'wyngaerde',
+			focus: { x: 0.8, y: 0.7, z: 2 },
+			titulo: 'Navagero',
+			texto:
+				'En 1526, en Granada, el embajador veneciano Andrea Navagero le preguntó a Boscán por qué no probaba a escribir en castellano sonetos y otras formas de los poetas italianos. Boscán lo contó años después en la carta a la duquesa de Soma que abre el segundo libro de sus obras.',
+			certeza: 'documentado'
+		},
+		{
+			imagen: 'wyngaerde',
+			focus: { x: 0.68, y: 0.6, z: 2.4 },
+			titulo: 'Garcilaso',
+			// REVISAR: años de Garcilaso en Nápoles
+			texto:
+				'Su amigo Garcilaso de la Vega hizo lo mismo. Vivió en Nápoles desde 1532 y allí escribió buena parte de sus poemas.'
+		},
+		{
+			imagen: 'braun',
+			focus: { x: 0.5, y: 0.5, z: 1 },
+			titulo: 'Otra vista desde el mar',
+			texto:
+				'Pocos años después, el atlas de Georg Braun y Frans Hogenberg difundió por Europa otra imagen de Barcelona, también tomada desde el mar.'
+		},
+		{
+			imagen: 'wyngaerde',
+			focus: { x: 0.55, y: 0.35, z: 3 },
+			titulo: 'El barrio de Boscán',
+			texto:
+				'Entre la catedral y el mar vivieron Boscán y su familia. La vista no permite señalar sus casas, pero sí el barrio en que estaban.',
+			certeza: 'comparable'
+		}
+	];
 </script>
+
+<!-- El título va en la página y no solo en el layout: al volver desde otro recorrido, el del
+     layout no se restablece y la pestaña conservaría el título anterior. -->
+<svelte:head>
+	<title>Boscán y la Barcelona del Renacimiento</title>
+</svelte:head>
 
 <header class="hero">
 	<div class="pan" aria-hidden="true">
 		<img src={vista.src} alt="" />
 	</div>
 	<div class="titulo">
-		<p class="label">Una web documental</p>
 		<h1>Boscán y la Barcelona<br />del Renacimiento</h1>
 	</div>
 </header>
 
 <main>
-	<section class="presentacion">
-		<p>
-			Historias que se cruzan: de un edificio a un libro, de una figura literaria a una relación
-			familiar, de una calle de Barcelona a los ambientes cortesanos italianos.
-		</p>
-		<p class="caption">
-			Demostración de recursos para la reunión del grupo. Los textos son provisionales y deberán
-			revisarse con los investigadores.
-		</p>
-	</section>
-
-	<ol class="muestras">
-		{#each muestras as m (m.slug)}
-			<li>
-				<a href={resolve(`/${m.slug}`)}>
-					<span class="numero antigua">{m.numero}</span>
-					<span class="texto">
-						<span class="label">{m.recurso}</span>
-						<span class="nombre">{m.titulo}</span>
-						<span class="resumen">{m.resumen}</span>
-					</span>
-				</a>
-			</li>
-		{/each}
-	</ol>
+	<GuidedScene {pasos} />
 </main>
 
-<footer class="pie caption">
-	<p>
-		Vista de portada: Anton van den Wyngaerde, Barcelona, 1563 (dominio público). Proyecto en
-		desarrollo.
-	</p>
-</footer>
+<Siguiente slug="" />
 
 <style>
 	.hero {
@@ -99,78 +139,9 @@
 		position: absolute;
 		inset: auto var(--gutter) var(--space-2xl);
 		z-index: 1;
-		display: grid;
-		gap: var(--space-s);
-	}
-
-	.titulo .label {
-		color: var(--night-ink-soft);
 	}
 
 	h1 {
 		font-size: var(--text-3xl);
-	}
-
-	main {
-		max-width: var(--measure-wide);
-		margin-inline: auto;
-		padding: var(--space-3xl) var(--gutter);
-	}
-
-	.presentacion {
-		display: grid;
-		gap: var(--space-m);
-		max-width: var(--measure);
-		margin-bottom: var(--space-3xl);
-	}
-
-	.presentacion p:first-child {
-		font-size: var(--text-xl);
-		line-height: var(--leading-snug);
-	}
-
-	.muestras {
-		list-style: none;
-		padding: 0;
-		display: grid;
-		gap: var(--space-xl);
-	}
-
-	.muestras a {
-		display: grid;
-		grid-template-columns: 4rem 1fr;
-		gap: var(--space-m);
-		text-decoration: none;
-	}
-
-	.numero {
-		font-size: var(--text-2xl);
-		line-height: 1;
-		color: var(--rubric);
-	}
-
-	.texto {
-		display: grid;
-		gap: var(--space-3xs);
-	}
-
-	.nombre {
-		font-size: var(--text-xl);
-		line-height: var(--leading-snug);
-		transition: color var(--duration-fast) var(--ease-out);
-	}
-
-	.resumen {
-		color: var(--ink-soft);
-		max-width: var(--measure);
-	}
-
-	.muestras a:hover .nombre {
-		color: var(--rubric);
-	}
-
-	.pie {
-		padding: var(--space-xl) var(--gutter);
-		text-align: center;
 	}
 </style>

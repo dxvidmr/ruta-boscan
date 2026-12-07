@@ -61,7 +61,9 @@
 			) => {
 				const el = document.createElement('div');
 				el.className = 'marcador';
-				el.innerHTML = `<span class="punto"></span><span class="nombre">${texto}</span>`;
+				// MapLibre fija `opacity` en línea sobre el elemento del marcador: la visibilidad
+				// se controla en un envoltorio interior para que no la anule.
+				el.innerHTML = `<span class="contenido"><span class="punto"></span><span class="nombre">${texto}</span></span>`;
 				new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] })
 					.setLngLat(coord)
 					.addTo(map!);
@@ -115,16 +117,26 @@
 	}
 
 	.mapa :global(.marcador) {
+		pointer-events: none;
+	}
+
+	.mapa :global(.contenido) {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 		opacity: 0;
-		transition: opacity var(--duration) var(--ease-out);
-		pointer-events: none;
+		visibility: hidden;
+		transition:
+			opacity var(--duration) var(--ease-out),
+			visibility 0s linear var(--duration);
 	}
 
-	.mapa :global(.marcador.visible) {
+	.mapa :global(.marcador.visible .contenido) {
 		opacity: 1;
+		visibility: visible;
+		transition:
+			opacity var(--duration) var(--ease-out),
+			visibility 0s;
 	}
 
 	.mapa :global(.punto) {

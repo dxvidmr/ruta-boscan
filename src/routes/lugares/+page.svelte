@@ -10,9 +10,9 @@
 </script>
 
 <MuestraChrome slug="lugares">
-	<MuestraIntro numero="II" titulo="Los lugares de Boscán">
-		El mapa acompaña a la narración: se desplaza, se acerca y gira cuando la historia cambia de
-		escenario. Las localizaciones son aproximadas y deberán revisarse.
+	<MuestraIntro titulo="Los lugares de Boscán">
+		Los documentos sitúan a Boscán y a su familia en unas pocas calles de la Barcelona antigua. Las
+		ubicaciones del mapa son aproximadas.
 	</MuestraIntro>
 
 	<Scrolly steps={lugares} bind:active>

@@ -34,28 +34,39 @@
 	let cw = $state(0);
 	let ch = $state(0);
 
+	// En pantallas estrechas las tarjetas suben por la parte baja: el detalle se coloca
+	// en el tercio superior.
+	const estrecho = $derived(cw <= 800);
+	// Una panorámica en un marco vertical quedaría como una franja: se le da altura
+	// suficiente y el encuadre la recorre en horizontal.
+	const panoramica = $derived(fit === 'contain' && ch > cw && width / height > 2);
+
 	const base = $derived(
 		fit === 'height'
 			? ch / height
-			: fit === 'cover'
-				? Math.max(cw / width, ch / height)
-				: Math.min(cw / width, ch / height)
+			: panoramica
+				? Math.max(cw / width, (ch * 0.5) / height)
+				: fit === 'cover'
+					? Math.max(cw / width, ch / height)
+					: Math.min(cw / width, ch / height)
 	);
 
 	const transform = $derived.by(() => {
 		const W = width * base * focus.z;
 		const H = height * base * focus.z;
 		const place = (size: number, frame: number, at: number, target: number) => {
-			if (focus.z === 1 && size <= frame) return (frame - size) / 2;
+			// Vista general que cabe entera: centrada en el punto objetivo, sin salirse del marco
+			if (focus.z === 1 && size <= frame)
+				return Math.min(frame - size, Math.max(0, target - size / 2));
 			return Math.min(
 				Math.max(0, frame - size),
 				Math.max(Math.min(0, frame - size), target - at * size)
 			);
 		};
-		// En pantallas estrechas el texto va encima de la imagen: sin desplazamiento.
-		const shift = cw > 800 && focus.z > 1 ? offset : 0;
+		// En pantallas anchas el texto va a un lado: el foco se desplaza al otro.
+		const shift = !estrecho && focus.z > 1 ? offset : 0;
 		const tx = place(W, cw, focus.x, cw * (0.5 + shift));
-		const ty = place(H, ch, focus.y, ch / 2);
+		const ty = place(H, ch, focus.y, ch * (estrecho ? 0.32 : 0.5));
 		return `translate(${tx}px, ${ty}px) scale(${focus.z})`;
 	});
 </script>

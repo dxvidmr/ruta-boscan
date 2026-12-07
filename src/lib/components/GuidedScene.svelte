@@ -51,7 +51,10 @@
 				/>
 			</div>
 		{/each}
-		<Credit media={getMedia(actual.imagen)} class="graphic-credit" />
+		<Credit
+			media={getMedia(actual.imagen)}
+			class="graphic-credit {align === 'right' ? 'izquierda' : 'derecha'}"
+		/>
 	{/snippet}
 
 	{#snippet step(p: Paso)}
@@ -94,11 +97,39 @@
 		margin-top: var(--space-xs);
 	}
 
+	/* Cartela sobre la imagen: franja de noche para que se lea sobre cualquier fondo,
+	   en el lado contrario al de las tarjetas. */
 	:global(.graphic-credit) {
 		position: absolute;
-		right: var(--gutter);
 		bottom: var(--space-s);
-		max-width: 40ch;
+		max-width: min(44ch, calc(100% - 2 * var(--gutter)));
+		padding: 0.35em 0.75em;
+		background: color-mix(in oklab, var(--night) 85%, transparent);
+		color: var(--night-ink-soft);
+	}
+
+	:global(.graphic-credit a) {
+		color: var(--night-ink);
+	}
+
+	:global(.graphic-credit.derecha) {
+		right: var(--gutter);
 		text-align: right;
+	}
+
+	:global(.graphic-credit.izquierda) {
+		left: var(--gutter);
+	}
+
+	/* En pantallas estrechas las tarjetas suben por abajo: la cartela va arriba, bajo la cabecera */
+	@media (max-width: 50rem) {
+		:global(.graphic-credit.derecha),
+		:global(.graphic-credit.izquierda) {
+			top: calc(var(--space-s) * 2 + 1.25rem);
+			bottom: auto;
+			left: var(--gutter);
+			right: auto;
+			text-align: left;
+		}
 	}
 </style>
