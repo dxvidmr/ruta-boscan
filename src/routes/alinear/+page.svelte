@@ -67,10 +67,14 @@
 		return [(d * px - b * py) / det, (-c * px + a * py) / det];
 	}
 
-	/** Aplica una transformación en metros alrededor del centro del plano */
+	/**
+	 * Aplica una transformación en metros alrededor del centro de la pantalla: lo que ya
+	 * encaja en el centro se queda en su sitio al girar o escalar.
+	 */
 	function transformar(f: (x: number, y: number) => P) {
-		const cx = esquinas.reduce((s, e) => s + e[0], 0) / 4;
-		const cy = esquinas.reduce((s, e) => s + e[1], 0) / 4;
+		const centro = map?.getCenter();
+		const cx = centro ? centro.lng : esquinas.reduce((s, e) => s + e[0], 0) / 4;
+		const cy = centro ? centro.lat : esquinas.reduce((s, e) => s + e[1], 0) / 4;
 		esquinas = esquinas.map(([lng, lat]) => {
 			const [x, y] = f((lng - cx) * MX, (lat - cy) * MY);
 			return [cx + x / MX, cy + y / MY];
@@ -320,8 +324,8 @@
 		{#if modo === 'mover'}
 			<p>
 				Flechas: mover 2 m (con Mayús, 10 m). Q / E: girar 0,1° (0,5°). + / −: escalar 0,1 % (0,5
-				%). Arrastrar con el ratón mueve el plano; con Mayús pulsada, desplaza el mapa. La rueda
-				acerca y aleja.
+				%). El giro y la escala se hacen alrededor del centro de la pantalla. Arrastrar con el ratón
+				mueve el plano; con Mayús pulsada, desplaza el mapa. La rueda acerca y aleja.
 			</p>
 		{:else}
 			<p>
