@@ -52,11 +52,11 @@
 		const W = escena.clientWidth;
 		const H = escena.clientHeight;
 		const ancho = W > 800 ? W * 0.46 : W;
-		const alto = (W > 800 ? 0.84 : 0.36) * H;
+		const alto = (W > 800 ? 0.84 : 0.26) * H;
 		const s = alto / objetivo.offsetHeight;
 		const w = objetivo.offsetWidth * s;
 		const x = Math.max(16, (ancho - w) / 2);
-		const y = W > 800 ? (H - alto) / 2 + H * 0.02 : H * 0.075;
+		const y = W > 800 ? (H - alto) / 2 + H * 0.02 : H * 0.07;
 		camara = `translate(${x - objetivo.offsetLeft * s}px, ${y - objetivo.offsetTop * s}px) scale(${s})`;
 	}
 
@@ -250,10 +250,13 @@
 		}
 
 		.lectura {
-			--text-xl: clamp(1rem, 2.3svh, 1.25rem);
-			inset: 45svh var(--gutter) 0;
+			/* Los catorce versos tienen que caber bajo la página sin deslizar */
+			--text-xl: clamp(0.95rem, 2svh, 1.2rem);
+			--space-xl: var(--space-s);
+			inset: 34svh var(--gutter) 0;
 			align-content: start;
-			padding-block: 0 var(--space-l);
+			gap: var(--space-s);
+			padding-block: 0 var(--space-m);
 		}
 	}
 

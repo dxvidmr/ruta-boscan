@@ -496,7 +496,7 @@
 
 		.miniatura {
 			position: static;
-			width: 75%;
+			width: 55%;
 			margin-top: var(--space-s);
 			rotate: -1.5deg;
 		}
