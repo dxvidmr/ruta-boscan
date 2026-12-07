@@ -13,6 +13,7 @@
 		step,
 		intro,
 		anclas = [],
+		sinTarjeta = [],
 		tone = 'light',
 		align = 'left'
 	}: {
@@ -23,6 +24,8 @@
 		intro?: Snippet<[() => void, boolean]>;
 		/** id de cada paso, para que el índice pueda saltar a él */
 		anclas?: (string | undefined)[];
+		/** Pasos cuyo texto va directamente sobre el fondo, sin tarjeta */
+		sinTarjeta?: (boolean | undefined)[];
 		tone?: 'light' | 'dark';
 		align?: 'left' | 'right' | 'center';
 	} = $props();
@@ -94,7 +97,7 @@
 	<div class="steps {align}">
 		{#each steps as s, i (i)}
 			<div class="step" id={anclas[i]} data-step class:is-active={i === active}>
-				<div class="card">
+				<div class="card" class:desnuda={sinTarjeta[i]}>
 					{@render step(s, i)}
 				</div>
 			</div>
@@ -206,6 +209,13 @@
 
 	.dark .card {
 		background: color-mix(in oklab, var(--night) 82%, transparent);
+	}
+
+	/* Texto directamente sobre una zona oscura del fondo */
+	.card.desnuda {
+		background: none;
+		box-shadow: none;
+		backdrop-filter: none;
 	}
 
 	.is-active .card {

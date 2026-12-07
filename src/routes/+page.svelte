@@ -82,10 +82,29 @@
 		},
 		{
 			imagen: 'napoles',
+			acercamiento: {
+				centro: [14.2681, 40.8518],
+				zoom: 12.5,
+				marcadores: 'mediterraneo',
+				activo: 'Nápoles',
+				rutas: ['Nápoles']
+			},
 			fit: 'cover',
 			focus: { x: 0.57, y: 0.54, z: 1 },
 			texto:
 				'Así representaron Nápoles, vista desde su bahía, Georg Braun y Frans Hogenberg en su atlas de ciudades, publicado a partir de 1572.'
+		},
+
+		// De vuelta a Barcelona: el mapa sale de Nápoles y cruza el Mediterráneo
+		{
+			mapa: {
+				centro: [2.1734, 41.3851],
+				zoom: 12,
+				marcadores: 'mediterraneo',
+				activo: 'Barcelona',
+				rutas: ['Nápoles']
+			},
+			texto: 'Volvamos a la ciudad de Barcelona.'
 		},
 
 		// La ciudad, sobre el plano de 1806
@@ -188,8 +207,10 @@
 		},
 		{
 			imagen: 'privilegio1543',
-			// El nombre queda a la derecha, lejos de la tarjeta, y se subraya
-			focus: { x: 0.27, y: 0.47, z: 2.1, libre: true },
+			// La página se desplaza a la derecha: el texto ocupa el margen negro y el nombre,
+			// subrayado, queda a la vista
+			focus: { x: 0.22, y: 0.47, z: 1.8, libre: true },
+			sinTarjeta: true,
 			resaltes: [{ x: 0.055, y: 0.457, w: 0.43, h: 0.027 }],
 			titulo: 'Ana Girón de Rebolledo',
 			cita: 'por parte de vos doña Anna Girón de Rebolledo, viuda del quondam Juan Boscán, caballero de Barcelona',

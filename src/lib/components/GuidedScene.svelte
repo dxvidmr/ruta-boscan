@@ -16,6 +16,11 @@
 		fit?: 'contain' | 'cover';
 		/** …o, en su lugar, el mapa */
 		mapa?: Vista;
+		/**
+		 * Para una imagen que representa un lugar del mapa: el mapa vuela primero hasta esta
+		 * vista y la imagen aparece encima; al salir, se descubre el mapa en el mismo sitio.
+		 */
+		acercamiento?: Vista;
 		documento?: MediaKey;
 		/** Comienzo de una sección del índice (id del ancla) */
 		ancla?: string;
@@ -25,6 +30,8 @@
 		cita?: string;
 		/** Zonas de la imagen subrayadas en este paso */
 		resaltes?: Resalte[];
+		/** El texto va directamente sobre el fondo (una zona oscura de la imagen), sin tarjeta */
+		sinTarjeta?: boolean;
 		/** Enlace para seguir leyendo, al pie de la tarjeta */
 		enlace?: { href: string; texto: string };
 		certeza?: Nivel;
@@ -64,11 +71,17 @@
 	const conMapa = $derived(pasos.some((p) => p.mapa));
 	const vistaMapa = $derived(
 		actual.mapa ??
+			actual.acercamiento ??
 			pasos.slice(active + 1).find((p) => p.mapa)?.mapa ??
 			pasos.findLast((p) => p.mapa)?.mapa
 	);
 
 	/** Encuadre y ajuste de cada imagen: los del paso actual si es suya, si no los de su primer paso */
+	// Imágenes a las que se llega desde el mapa: van por encima de él
+	const sobreMapa = $derived(
+		new Set(pasos.flatMap((p) => (p.acercamiento && p.imagen ? [p.imagen] : [])))
+	);
+
 	function encuadre(key: MediaKey) {
 		const propio = actual.imagen === key && !actual.mapa;
 		const p = propio ? actual : pasos.find((p) => p.imagen === key)!;
@@ -95,7 +108,15 @@
 	);
 </script>
 
-<Scrolly steps={pasos} anclas={pasos.map((p) => p.ancla)} bind:active {tone} {align} {intro}>
+<Scrolly
+	steps={pasos}
+	anclas={pasos.map((p) => p.ancla)}
+	sinTarjeta={pasos.map((p) => p.sinTarjeta)}
+	bind:active
+	{tone}
+	{align}
+	{intro}
+>
 	{#snippet graphic()}
 		{#each imagenes as key (key)}
 			{@const m = getMedia(key)}
@@ -104,6 +125,8 @@
 				class="layer"
 				class:visible={!actual.mapa && actual.imagen === key}
 				class:behind-document={actual.documento}
+				class:sobre-mapa={sobreMapa.has(key)}
+				class:tras-vuelo={Boolean(actual.acercamiento)}
 				aria-hidden={Boolean(actual.mapa) || actual.imagen !== key}
 			>
 				<FocusImage
@@ -119,8 +142,12 @@
 			</div>
 		{/each}
 		{#if conMapa && vistaMapa}
-			<div class="layer" class:visible={actual.mapa} aria-hidden={!actual.mapa}>
-				<MapScene vista={vistaMapa} activa={Boolean(actual.mapa)} {mezcla} />
+			<div
+				class="layer"
+				class:visible={actual.mapa || actual.acercamiento}
+				aria-hidden={!actual.mapa}
+			>
+				<MapScene vista={vistaMapa} activa={Boolean(actual.mapa || actual.acercamiento)} {mezcla} />
 				{#if actual.mapa && actual.documento}<div class="velo"></div>{/if}
 			</div>
 		{/if}
@@ -186,6 +213,15 @@
 
 	.layer.visible {
 		opacity: 1;
+	}
+
+	.layer.sobre-mapa {
+		z-index: 1;
+	}
+
+	/* La imagen espera a que el mapa casi haya llegado al lugar */
+	.layer.visible.tras-vuelo {
+		transition-delay: 2.2s;
 	}
 
 	.layer.visible.behind-document {
