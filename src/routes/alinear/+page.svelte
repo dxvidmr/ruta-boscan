@@ -194,8 +194,38 @@
 				style: 'https://tiles.openfreemap.org/styles/positron',
 				center: [2.1765, 41.3832],
 				zoom: 15.5,
-				keyboard: false
+				keyboard: false,
+				dragRotate: false,
+				boxZoom: false
 			});
+
+			// En «Mover a mano», arrastrar mueve solo el plano; con Mayús se desplaza el mapa
+			let arrastre: { ll: P; x: number; y: number; plano: boolean } | undefined;
+			map.on('mousedown', (ev) => {
+				if (modo !== 'mover') return;
+				ev.preventDefault();
+				arrastre = {
+					ll: [ev.lngLat.lng, ev.lngLat.lat],
+					x: ev.point.x,
+					y: ev.point.y,
+					plano: !ev.originalEvent.shiftKey
+				};
+			});
+			map.on('mousemove', (ev) => {
+				if (!arrastre) return;
+				if (arrastre.plano) {
+					const [dl, dp] = [ev.lngLat.lng - arrastre.ll[0], ev.lngLat.lat - arrastre.ll[1]];
+					esquinas = esquinas.map(([x, y]) => [x + dl, y + dp]) as Esquinas;
+					arrastre.ll = [ev.lngLat.lng, ev.lngLat.lat];
+				} else {
+					map!.panBy([arrastre.x - ev.point.x, arrastre.y - ev.point.y], { duration: 0 });
+					arrastre.x = ev.point.x;
+					arrastre.y = ev.point.y;
+				}
+			});
+			const soltar = () => (arrastre = undefined);
+			map.on('mouseup', soltar);
+			map.on('mouseout', soltar);
 			map.on('style.load', () => {
 				if (!map) return;
 				map.addSource('plano', { type: 'image', url: media.src, coordinates: esquinas });
@@ -281,7 +311,7 @@
 </svelte:head>
 
 {#if dev}
-	<div class="mapa" bind:this={host}></div>
+	<div class="mapa" class:mover={modo === 'mover'} bind:this={host}></div>
 	<aside>
 		<div class="modos">
 			<button class:on={modo === 'mover'} onclick={() => (modo = 'mover')}>Mover a mano</button>
@@ -290,7 +320,8 @@
 		{#if modo === 'mover'}
 			<p>
 				Flechas: mover 2 m (con Mayús, 10 m). Q / E: girar 0,1° (0,5°). + / −: escalar 0,1 % (0,5
-				%). Arrastra el mapa para desplazarte.
+				%). Arrastrar con el ratón mueve el plano; con Mayús pulsada, desplaza el mapa. La rueda
+				acerca y aleja.
 			</p>
 		{:else}
 			<p>
@@ -325,6 +356,10 @@
 	.mapa {
 		position: fixed;
 		inset: 0;
+	}
+
+	.mapa.mover :global(canvas) {
+		cursor: move;
 	}
 
 	aside {
