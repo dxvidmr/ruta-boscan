@@ -213,6 +213,7 @@
 	}
 
 	.card {
+		position: relative;
 		pointer-events: auto;
 		max-width: 27rem;
 		padding: var(--space-m) var(--space-l);

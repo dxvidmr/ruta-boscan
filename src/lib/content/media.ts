@@ -69,6 +69,20 @@ const media = {
 		},
 		license: 'Dominio público'
 	},
+	granada: {
+		file: '/media/vistas/braun-granada-1572.jpg',
+		width: 1400,
+		height: 914,
+		title: 'Granada, en Civitates orbis terrarum',
+		// REVISAR: la cartela firma el dibujo Joris Hoefnagel y parece fecharlo en 1563
+		author: 'Georg Braun y Frans Hogenberg',
+		date: '1572',
+		source: {
+			label: 'Universitätsbibliothek Heidelberg, vía Wikimedia Commons',
+			url: 'https://commons.wikimedia.org/wiki/File:Braun_Granada_UBHD.jpg'
+		},
+		license: 'Dominio público'
+	},
 	// REVISAR: la ficha de Internet Archive describe este ejemplar como facsímil de 1936
 	// (Madrid, Biblioteca Nueva), pero lleva el exlibris del legado de George Ticknor (m. 1871)
 	// y una nota manuscrita «Esta edición es la primera»: probablemente es un original de 1543.

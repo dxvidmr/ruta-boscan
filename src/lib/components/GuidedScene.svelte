@@ -36,6 +36,8 @@
 		sinTarjeta?: boolean;
 		/** Enlace para seguir leyendo, al pie de la tarjeta */
 		enlace?: { href: string; texto: string };
+		/** Imagen pequeña que asoma por debajo de la tarjeta */
+		miniatura?: MediaKey;
 		certeza?: Nivel;
 	};
 </script>
@@ -113,7 +115,8 @@
 					? getMedia('plano1806')
 					: undefined
 				: actual.imagen && getMedia(actual.imagen),
-			documento
+			documento,
+			actual.miniatura && getMedia(actual.miniatura)
 		].filter((m) => m !== undefined)
 	);
 </script>
@@ -224,10 +227,43 @@
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 			<a class="enlace" href={p.enlace.href} target="_blank" rel="noopener">{p.enlace.texto}</a>
 		{/if}
+		{#if p.miniatura}
+			{@const m = getMedia(p.miniatura)}
+			<figure class="miniatura">
+				<img src={m.src} alt={m.title} width={m.width} height={m.height} loading="lazy" />
+				<figcaption>{m.title}, {m.date}</figcaption>
+			</figure>
+		{/if}
 	{/snippet}
 </Scrolly>
 
 <style>
+	/* La miniatura sale por debajo de la tarjeta, algo girada y montada sobre su borde, como
+	   una lámina suelta */
+	.miniatura {
+		position: absolute;
+		top: calc(100% - 0.6rem);
+		left: var(--space-l);
+		width: min(19rem, 78%);
+		margin: 0;
+		rotate: -2deg;
+		transform-origin: top left;
+	}
+
+	.miniatura img {
+		display: block;
+		width: 100%;
+		height: auto;
+		box-shadow: 0 1rem 2rem -1rem rgb(0 0 0 / 0.55);
+	}
+
+	.miniatura figcaption {
+		margin-top: var(--space-2xs);
+		font-size: var(--text-xs);
+		line-height: var(--leading-snug);
+		color: var(--ink-soft);
+		rotate: 2deg;
+	}
 	.layer {
 		position: absolute;
 		inset: 0;

@@ -75,6 +75,7 @@
 				ciudades: ['Barcelona', 'Venecia']
 			},
 			titulo: 'Granada, 1526',
+			miniatura: 'granada',
 			texto:
 				'En 1526, después de casarse en Sevilla, Carlos V e Isabel de Portugal se instalaron durante varios meses en Granada. Gracias a una carta de Boscán a la duquesa de Soma, sabemos que en esa ciudad el embajador veneciano Andrea Navagero le sugirió que probara a escribir sonetos en castellano, a la manera de los poetas italianos.'
 		},
