@@ -57,10 +57,7 @@
 						onclick={cerrar}
 					>
 						<span class="numero antigua">{s.numero}</span>
-						<span class="texto">
-							<span class="nombre">{s.titulo}</span>
-							<span class="resumen">{s.resumen}</span>
-						</span>
+						<span class="nombre">{s.titulo}</span>
 					</a>
 				</li>
 			{/each}
@@ -188,6 +185,7 @@
 	ol a {
 		display: grid;
 		grid-template-columns: 2.5rem 1fr;
+		align-items: baseline;
 		gap: var(--space-s);
 		text-decoration: none;
 	}
@@ -198,20 +196,10 @@
 		color: var(--rubric);
 	}
 
-	.texto {
-		display: grid;
-		gap: var(--space-3xs);
-	}
-
 	.nombre {
 		font-size: var(--text-lg);
 		line-height: var(--leading-snug);
 		transition: color var(--duration-fast) var(--ease-out);
-	}
-
-	.resumen {
-		font-size: var(--text-sm);
-		color: var(--ink-soft);
 	}
 
 	/* El pie queda al fondo del panel */
