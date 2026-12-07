@@ -229,6 +229,11 @@
 		transition: opacity calc(var(--duration-slow) * 1.6) var(--ease-in-out);
 	}
 
+	/* Una capa invisible no debe captar el ratón (taparía el icono de la fuente) */
+	.layer:not(.visible) {
+		pointer-events: none;
+	}
+
 	.layer.visible {
 		opacity: 1;
 	}
@@ -352,6 +357,7 @@
 	   el ratón, al recibir el foco o con un clic. */
 	.graphic-credit {
 		position: absolute;
+		z-index: 2;
 		bottom: var(--space-s);
 		right: var(--gutter);
 		display: flex;
