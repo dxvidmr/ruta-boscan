@@ -111,14 +111,23 @@
 	}
 
 	/* En el móvil el título cabe en una línea con algo menos de espaciado */
+	/* En el móvil el título entero cabe en una línea: la letra se ajusta al ancho */
 	@media (max-width: 40rem) {
+		.bar {
+			gap: var(--space-xs);
+		}
+
+		.home,
+		.bar button {
+			white-space: nowrap;
+			font-size: min(0.6875rem, 2.6vw);
+			letter-spacing: 0.04em;
+		}
+
 		.home {
 			min-width: 0;
 			overflow: hidden;
-			white-space: nowrap;
 			text-overflow: ellipsis;
-			font-size: 0.6875rem;
-			letter-spacing: 0.06em;
 		}
 	}
 

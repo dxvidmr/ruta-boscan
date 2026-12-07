@@ -115,17 +115,19 @@
 		color: var(--night-ink);
 	}
 
+	/* Alto de la pantalla con la barra del navegador móvil oculta: al esconderse al bajar,
+	   la imagen sigue llegando hasta el borde (con la barra visible, queda algo por debajo) */
 	.graphic {
 		position: sticky;
 		top: 0;
-		height: 100svh;
+		height: 100lvh;
 		overflow: hidden;
 	}
 
 	.steps {
 		position: relative;
 		z-index: 1;
-		margin-top: -100svh;
+		margin-top: -100lvh;
 		padding-inline: var(--gutter);
 		padding-bottom: 40svh;
 		pointer-events: none;
