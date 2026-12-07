@@ -65,6 +65,11 @@
 				</li>
 			{/each}
 		</ol>
+		<footer class="pie caption">
+			<p>© 2026 David Merino Recalde</p>
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- enlace externo -->
+			<p><a href="https://dfe.uab.cat/beyr/" target="_blank" rel="noopener">dfe.uab.cat/beyr</a></p>
+		</footer>
 	</div>
 </dialog>
 
@@ -146,7 +151,7 @@
 
 	.panel {
 		display: grid;
-		align-content: start;
+		grid-template-rows: auto auto 1fr;
 		gap: var(--space-xl);
 		min-height: 100%;
 		padding: var(--space-s) var(--gutter) var(--space-2xl);
@@ -195,6 +200,22 @@
 	.resumen {
 		font-size: var(--text-sm);
 		color: var(--ink-soft);
+	}
+
+	/* El pie queda al fondo del panel */
+	.pie {
+		align-self: end;
+		display: grid;
+		gap: var(--space-3xs);
+		color: var(--ink-soft);
+	}
+
+	.pie a {
+		color: inherit;
+	}
+
+	.pie a:hover {
+		color: var(--rubric);
 	}
 
 	ol a:hover .nombre,
