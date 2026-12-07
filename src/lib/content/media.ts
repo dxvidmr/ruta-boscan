@@ -84,7 +84,8 @@ const media = {
 			label: 'Boston Public Library, vía Internet Archive',
 			url: 'https://archive.org/details/lasobrasdeboscan00bosc_2/page/n14/mode/1up'
 		},
-		license: 'Obra en dominio público; reproducción por confirmar'
+		// REVISAR: condiciones de reproducción de la Boston Public Library
+		license: 'Dominio público'
 	},
 	privilegio1543: {
 		file: '/media/obras-1543/privilegio.jpg',
@@ -97,7 +98,8 @@ const media = {
 			label: 'Boston Public Library, vía Internet Archive',
 			url: 'https://archive.org/details/lasobrasdeboscan00bosc_2/page/n24/mode/1up'
 		},
-		license: 'Obra en dominio público; reproducción por confirmar'
+		// REVISAR: condiciones de reproducción de la Boston Public Library
+		license: 'Dominio público'
 	},
 	folio1: {
 		file: '/media/obras-1543/folio-1.jpg',
@@ -110,7 +112,8 @@ const media = {
 			label: 'Boston Public Library, vía Internet Archive',
 			url: 'https://archive.org/details/lasobrasdeboscan00bosc_2/page/n28/mode/1up'
 		},
-		license: 'Obra en dominio público; reproducción por confirmar'
+		// REVISAR: condiciones de reproducción de la Boston Public Library
+		license: 'Dominio público'
 	},
 	soneto1543: {
 		file: '/media/obras-1543/soneto-dulce-sonar.jpg',
@@ -123,7 +126,8 @@ const media = {
 			label: 'Boston Public Library, vía Internet Archive',
 			url: 'https://archive.org/details/lasobrasdeboscan00bosc_2/page/n139/mode/1up'
 		},
-		license: 'Obra en dominio público; reproducción por confirmar'
+		// REVISAR: condiciones de reproducción de la Boston Public Library
+		license: 'Dominio público'
 	},
 	plano1806: {
 		file: '/media/planos/barcelona-1806.jpg',

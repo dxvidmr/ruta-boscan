@@ -6,10 +6,10 @@
 </script>
 
 <p class="credit caption {className}">
-	{credit(media)} ·
+	{credit(media)}.
 	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- enlace externo -->
-	<a href={media.source.url} target="_blank" rel="noopener">{media.source.label}</a>
-	· {media.license}
+	<a href={media.source.url} target="_blank" rel="noopener">{media.source.label}</a>.
+	{media.license}.
 </p>
 
 <style>

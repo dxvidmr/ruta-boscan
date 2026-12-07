@@ -93,9 +93,12 @@
 	// Mezcla elegida con el control entre el plano de 1806 y las calles de hoy. Cada paso
 	// empieza con la suya.
 	let mezcla = $state<number | undefined>();
+	/** Créditos desplegados con un clic (también se abren al pasar el ratón) */
+	let fuenteAbierta = $state(false);
 	$effect(() => {
 		void active;
 		mezcla = undefined;
+		fuenteAbierta = false;
 	});
 
 	const creditos = $derived(
@@ -184,10 +187,22 @@
 		{#if creditos.length}
 			<div
 				class="graphic-credit"
+				class:abierta={fuenteAbierta}
 				class:izquierda={align === 'right'}
 				class:sobre-mapa={actual.mapa}
 			>
-				{#each creditos as c (c.src)}<Credit media={c} />{/each}
+				<button
+					type="button"
+					class="icono-fuente"
+					aria-label="Fuente de la imagen"
+					aria-expanded={fuenteAbierta}
+					onclick={() => (fuenteAbierta = !fuenteAbierta)}
+				>
+					i
+				</button>
+				<div class="texto-fuente">
+					{#each creditos as c (c.src)}<Credit media={c} />{/each}
+				</div>
 			</div>
 		{/if}
 	{/snippet}
@@ -333,14 +348,68 @@
 
 	/* Cartela sobre la imagen: franja de noche para que se lea sobre cualquier fondo,
 	   en el lado contrario al de las tarjetas. */
+	/* Fuente de la imagen: un botón pequeño en la esquina; el texto se despliega al pasar
+	   el ratón, al recibir el foco o con un clic. */
 	.graphic-credit {
 		position: absolute;
 		bottom: var(--space-s);
 		right: var(--gutter);
-		max-width: min(44ch, calc(100% - 2 * var(--gutter)));
+		display: flex;
+		flex-direction: row-reverse;
+		align-items: flex-end;
+		gap: var(--space-2xs);
+		max-width: min(46ch, calc(100% - 2 * var(--gutter)));
+		text-align: right;
+	}
+
+	.icono-fuente {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 1.6rem;
+		height: 1.6rem;
+		padding: 0;
+		border: 1px solid color-mix(in oklab, var(--night-ink) 45%, transparent);
+		border-radius: 50%;
+		background: color-mix(in oklab, var(--night) 60%, transparent);
+		color: var(--night-ink);
+		font-family: var(--font-serif);
+		font-size: 0.95rem;
+		font-style: italic;
+		line-height: 1;
+		opacity: 0.75;
+		cursor: pointer;
+		transition: opacity var(--duration-fast) var(--ease-out);
+	}
+
+	.texto-fuente {
 		padding: 0.35em 0.75em;
 		background: color-mix(in oklab, var(--night) 85%, transparent);
-		text-align: right;
+		opacity: 0;
+		visibility: hidden;
+		translate: 0.5rem 0;
+		transition:
+			opacity var(--duration-fast) var(--ease-out),
+			translate var(--duration-fast) var(--ease-out),
+			visibility 0s linear var(--duration-fast);
+	}
+
+	.graphic-credit:hover .icono-fuente,
+	.graphic-credit:focus-within .icono-fuente,
+	.graphic-credit.abierta .icono-fuente {
+		opacity: 1;
+	}
+
+	.graphic-credit:hover .texto-fuente,
+	.graphic-credit:focus-within .texto-fuente,
+	.graphic-credit.abierta .texto-fuente {
+		opacity: 1;
+		visibility: visible;
+		translate: 0 0;
+		transition:
+			opacity var(--duration-fast) var(--ease-out),
+			translate var(--duration-fast) var(--ease-out),
+			visibility 0s;
 	}
 
 	.graphic-credit :global(.credit) {
@@ -354,6 +423,7 @@
 	.graphic-credit.izquierda {
 		left: var(--gutter);
 		right: auto;
+		flex-direction: row;
 		text-align: left;
 	}
 
@@ -376,6 +446,8 @@
 			bottom: auto;
 			left: var(--gutter);
 			right: auto;
+			flex-direction: row;
+			align-items: flex-start;
 			text-align: left;
 		}
 	}
