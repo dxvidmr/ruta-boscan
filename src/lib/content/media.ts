@@ -1,0 +1,121 @@
+/**
+ * Registro de imágenes. Cada recurso lleva su procedencia y licencia: así el pie de
+ * imagen y los créditos se generan desde aquí y nunca se pierden.
+ * (Más adelante pasará a ficheros YAML validados en el build.)
+ */
+import { asset } from '$app/paths';
+
+export type Media = {
+	file: string;
+	width: number;
+	height: number;
+	title: string;
+	author?: string;
+	date?: string;
+	source: { label: string; url: string };
+	license: string;
+};
+
+const media = {
+	wyngaerde: {
+		file: '/media/vistas/wyngaerde-1563.jpg',
+		width: 5623,
+		height: 1515,
+		title: 'Vista de Barcelona',
+		author: 'Anton van den Wyngaerde',
+		date: '1563',
+		source: {
+			label: 'Wikimedia Commons',
+			url: 'https://commons.wikimedia.org/wiki/File:Barcelona_el_1563,_Anthonis_van_den_Wyngaerde.jpg'
+		},
+		license: 'Dominio público'
+	},
+	wyngaerdeDibujo: {
+		file: '/media/vistas/wyngaerde-1563-dibujo.jpg',
+		width: 4558,
+		height: 546,
+		title: 'Dibujo preparatorio para la vista de Barcelona',
+		author: 'Anton van den Wyngaerde',
+		date: '1563',
+		source: {
+			label: 'Wikimedia Commons',
+			url: 'https://commons.wikimedia.org/wiki/File:Dibuix_preparatori_per_a_la_vista_de_Barcelona,_1563,_Antoni_van_den_Wijngaerde.jpg'
+		},
+		license: 'Dominio público'
+	},
+	braun: {
+		file: '/media/vistas/braun-hogenberg-1572.jpg',
+		width: 2054,
+		height: 760,
+		title: 'Barcelona, en Civitates orbis terrarum',
+		author: 'Georg Braun y Frans Hogenberg',
+		date: '1572',
+		source: {
+			label: 'Universitätsbibliothek Heidelberg, vía Wikimedia Commons',
+			url: 'https://commons.wikimedia.org/wiki/File:Braun_Barcelona_UBHD.jpg'
+		},
+		license: 'Dominio público'
+	},
+	portada1543: {
+		file: '/media/obras-1543/portada.jpg',
+		width: 2370,
+		height: 3506,
+		title: 'Las obras de Boscán y algunas de Garcilasso de la Vega, portada',
+		author: 'Barcelona, Carles Amorós',
+		date: '1543',
+		source: {
+			label: 'Boston Public Library, vía Internet Archive',
+			url: 'https://archive.org/details/lasobrasdeboscan00bosc_2/page/n14/mode/1up'
+		},
+		license: 'Obra en dominio público; reproducción por confirmar'
+	},
+	privilegio1543: {
+		file: '/media/obras-1543/privilegio.jpg',
+		width: 2395,
+		height: 3531,
+		title: 'Las obras de Boscán…, privilegio real',
+		author: 'Barcelona, Carles Amorós',
+		date: '1543',
+		source: {
+			label: 'Boston Public Library, vía Internet Archive',
+			url: 'https://archive.org/details/lasobrasdeboscan00bosc_2/page/n24/mode/1up'
+		},
+		license: 'Obra en dominio público; reproducción por confirmar'
+	},
+	folio1: {
+		file: '/media/obras-1543/folio-1.jpg',
+		width: 2395,
+		height: 3531,
+		title: 'Las obras de Boscán…, folio I',
+		author: 'Barcelona, Carles Amorós',
+		date: '1543',
+		source: {
+			label: 'Boston Public Library, vía Internet Archive',
+			url: 'https://archive.org/details/lasobrasdeboscan00bosc_2/page/n28/mode/1up'
+		},
+		license: 'Obra en dominio público; reproducción por confirmar'
+	},
+	casaGralla: {
+		file: '/media/arquitectura/casa-gralla-1850.jpg',
+		width: 2509,
+		height: 3000,
+		title: 'Fachada de la Casa Gralla, calle de la Portaferrissa',
+		date: 'h. 1850',
+		source: {
+			label: 'Museu Nacional d’Art de Catalunya, vía Wikimedia Commons',
+			url: 'https://commons.wikimedia.org/wiki/File:Casa_Gralla_MNAC.jpg'
+		},
+		license: 'Dominio público'
+	}
+} satisfies Record<string, Media>;
+
+export type MediaKey = keyof typeof media;
+
+export function getMedia(key: MediaKey) {
+	const m: Media = media[key];
+	return { ...m, src: asset(m.file.slice(1) as Parameters<typeof asset>[0]) };
+}
+
+export function credit(m: Media) {
+	return [m.author, m.title, m.date].filter(Boolean).join(', ');
+}
