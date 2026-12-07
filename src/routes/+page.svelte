@@ -43,6 +43,7 @@
 				centro: [5.4, 40.4],
 				zoom: 4.6,
 				marcadores: 'mediterraneo',
+				ciudades: ['Barcelona', 'Cagliari', 'Palermo', 'Nápoles'],
 				rutas: ['Cagliari', 'Palermo', 'Nápoles']
 			},
 			titulo: 'Una monarquía en el Mediterráneo',
@@ -69,7 +70,9 @@
 				zoom: 5.6,
 				marcadores: 'mediterraneo',
 				activo: 'Granada',
-				rutas: ['Granada']
+				rutas: ['Granada'],
+				// Navagero era embajador de Venecia
+				ciudades: ['Barcelona', 'Venecia']
 			},
 			titulo: 'Granada, 1526',
 			texto:
@@ -81,6 +84,7 @@
 				zoom: 5.2,
 				marcadores: 'mediterraneo',
 				activo: 'Nápoles',
+				ciudades: ['Barcelona'],
 				rutas: ['Nápoles']
 			},
 			titulo: 'Garcilaso en Nápoles',

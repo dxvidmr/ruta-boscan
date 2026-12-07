@@ -33,6 +33,8 @@ export type Vista = {
 	activo?: string;
 	/** Ciudades unidas con Barcelona por una ruta */
 	rutas?: string[];
+	/** Ciudades del Mediterráneo que se muestran en este paso (por defecto, solo la activa) */
+	ciudades?: string[];
 	/** Opacidad del plano de 1806 sobre el mapa actual (0–1) */
 	plano?: number;
 	/** Intensidad inicial de las calles actuales dibujadas sobre el plano (0–1) */
@@ -41,6 +43,7 @@ export type Vista = {
 	trazos?: string[];
 };
 
+/** Ciudades del mapa del Mediterráneo; cada paso elige cuáles se ven (`Vista.ciudades`) */
 export const ciudades: { nombre: string; coord: [number, number] }[] = [
 	{ nombre: 'Barcelona', coord: [2.1734, 41.3851] },
 	{ nombre: 'Valencia', coord: [-0.3763, 39.4699] },

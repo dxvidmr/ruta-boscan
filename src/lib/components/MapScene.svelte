@@ -191,7 +191,9 @@
 			// coincide del todo con el actual, despistan
 			m.el.classList.toggle(
 				'visible',
-				activa && m.escala === v.marcadores && (m.escala !== 'ciudad' || m.id === v.activo)
+				activa &&
+					m.escala === v.marcadores &&
+					(m.id === v.activo || (v.ciudades ?? []).includes(m.id))
 			);
 			m.el.classList.toggle('activo', m.id === v.activo);
 		}
