@@ -1,13 +1,13 @@
 /**
  * Los recorridos de la web, en el orden en que se leen. El primero es la portada: la web
- * empieza contando Barcelona desde el mar y cada recorrido lleva al siguiente.
+ * empieza en la Barcelona del Renacimiento y cada recorrido lleva al siguiente.
  */
 export const muestras = [
 	{
 		slug: '',
 		numero: 'I',
-		titulo: 'Barcelona desde el mar',
-		resumen: 'La vista de Wyngaerde de 1563 y los lazos de Barcelona con Italia.'
+		titulo: 'Barcelona y el mundo de Boscán',
+		resumen: 'Una panorámica de la ciudad, un viaje a Nápoles y un regreso a la imprenta barcelonesa.'
 	},
 	{
 		slug: 'lugares',

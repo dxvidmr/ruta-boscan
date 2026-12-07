@@ -11,6 +11,7 @@
 		active = $bindable(0),
 		graphic,
 		step,
+		intro,
 		tone = 'light',
 		align = 'left'
 	}: {
@@ -18,13 +19,29 @@
 		active?: number;
 		graphic: Snippet<[number]>;
 		step: Snippet<[T, number]>;
+		intro?: Snippet<[() => void, boolean]>;
 		tone?: 'light' | 'dark';
 		align?: 'left' | 'right' | 'center';
 	} = $props();
 
 	let container: HTMLElement;
+	let atStart = $state(true);
+
+	function enter() {
+		const top = container.getBoundingClientRect().top + window.scrollY;
+		window.scrollTo({ top: top + 32, behavior: 'instant' });
+		atStart = false;
+		const card = container.querySelector<HTMLElement>('[data-step] .card');
+		card?.setAttribute('tabindex', '-1');
+		card?.focus({ preventScroll: true });
+	}
 
 	onMount(() => {
+		const updateIntro = () => (atStart = container.getBoundingClientRect().top >= -8);
+		if (intro) {
+			updateIntro();
+			window.addEventListener('scroll', updateIntro, { passive: true });
+		}
 		const scroller = scrollama()
 			.setup({
 				step: Array.from(container.querySelectorAll<HTMLElement>('[data-step]')),
@@ -34,13 +51,26 @@
 		const onResize = () => scroller.resize();
 		window.addEventListener('resize', onResize);
 		return () => {
+			if (intro) window.removeEventListener('scroll', updateIntro);
 			window.removeEventListener('resize', onResize);
 			scroller.destroy();
 		};
 	});
 </script>
 
-<section class="scrolly {tone}" bind:this={container}>
+<section
+	class="scrolly {tone}"
+	class:with-intro={Boolean(intro)}
+	class:at-start={intro && atStart}
+	bind:this={container}
+>
+	{#if intro}
+		<div class="intro-shell">
+			<div class="intro">
+				{@render intro(enter, atStart)}
+			</div>
+		</div>
+	{/if}
 	<div class="graphic">
 		{@render graphic(active)}
 	</div>
@@ -91,6 +121,35 @@
 		padding-top: 20svh;
 	}
 
+	.with-intro .step:first-child {
+		padding-top: 0;
+	}
+
+	.intro-shell {
+		position: absolute;
+		inset: 0 0 auto;
+		height: 100svh;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	.intro {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity var(--duration-fast) var(--ease-out);
+	}
+
+	.at-start .intro {
+		pointer-events: auto;
+		opacity: 1;
+	}
+
+	.at-start .step:first-child .card {
+		pointer-events: none;
+		opacity: 0;
+	}
+
 	.right .step {
 		justify-content: flex-end;
 	}
@@ -130,6 +189,10 @@
 
 		.card {
 			max-width: 32rem;
+		}
+
+		.with-intro .step:first-child {
+			padding-bottom: 13svh;
 		}
 	}
 

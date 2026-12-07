@@ -19,7 +19,7 @@ está siempre en la barra superior. El orden está en `src/lib/content/muestras.
 
 | Ruta            | Recurso                                                              |
 | --------------- | -------------------------------------------------------------------- |
-| `/`             | Panorámica histórica guiada (Wyngaerde 1563, Braun y Hogenberg 1572) |
+| `/`             | Panorámica de Barcelona, facsímil de 1543 y vista histórica de Nápoles |
 | `/lugares/`     | Mapa vinculado al scroll                                             |
 | `/obras-1543/`  | Facsímil ampliable: portada y privilegio de las _Obras_ de 1543      |
 | `/casa-gralla/` | Comparación antes / ahora                                            |

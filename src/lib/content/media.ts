@@ -56,6 +56,19 @@ const media = {
 		},
 		license: 'Dominio público'
 	},
+	napoles: {
+		file: '/media/vistas/braun-napoles-1572.jpg',
+		width: 2104,
+		height: 1507,
+		title: 'Nápoles, en Civitates orbis terrarum',
+		author: 'Georg Braun y Frans Hogenberg',
+		date: '1572',
+		source: {
+			label: 'Universitätsbibliothek Heidelberg, vía Wikimedia Commons',
+			url: 'https://commons.wikimedia.org/wiki/File:Braun_Napoli_UBHD.jpg'
+		},
+		license: 'Dominio público'
+	},
 	portada1543: {
 		file: '/media/obras-1543/portada.jpg',
 		width: 2370,
