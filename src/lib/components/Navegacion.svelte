@@ -113,6 +113,18 @@
 		text-decoration: none;
 	}
 
+	/* En el móvil el título cabe en una línea con algo menos de espaciado */
+	@media (max-width: 40rem) {
+		.home {
+			min-width: 0;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			font-size: 0.6875rem;
+			letter-spacing: 0.06em;
+		}
+	}
+
 	.bar button {
 		padding: 0;
 		border: 0;

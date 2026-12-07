@@ -259,5 +259,11 @@
 			max-width: none;
 			padding: var(--space-s) var(--space-m);
 		}
+
+		/* En el móvil el texto pasa por encima del documento: necesita su fondo */
+		.dark .card.desnuda {
+			background: color-mix(in oklab, var(--night) 82%, transparent);
+			backdrop-filter: blur(6px);
+		}
 	}
 </style>
