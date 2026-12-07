@@ -24,7 +24,7 @@
 			],
 			titulo: 'Barcelona, ciudad del Renacimiento',
 			texto:
-				'En tiempos de Boscán, Barcelona tenía varias imprentas, libreros en la calle de la Llibreteria y un puerto con barcos que iban y venían de Italia. Anton van den Wyngaerde dibujó esta vista en 1563, veintiún años después de la muerte del poeta.'
+				'Esta es la Barcelona que conoció Juan Boscán. En sus calles había talleres de impresión y librerías, y en su puerto recalaban barcos procedentes de distintos lugares del Mediterráneo. El dibujante flamenco Anton van den Wyngaerde realizó esta vista en 1563, apenas veintiún años después de la muerte del poeta.'
 		},
 		{
 			imagen: 'wyngaerde',
@@ -33,7 +33,7 @@
 			titulo: 'El puerto',
 			// REVISAR: fechas de los embarques de Carlos V (1529) y de la armada de Túnez (1535)
 			texto:
-				'Desde esta playa embarcó Carlos V en 1529 camino de Italia, donde iba a ser coronado emperador en Bolonia. En 1535 salió de Barcelona la armada que tomó Túnez, y en ella iba Garcilaso de la Vega, amigo de Boscán.'
+				'Barcelona era uno de los lugares de partida de la corte imperial hacia Italia. En 1529, Garcilaso de la Vega pasó por la ciudad antes de viajar a la coronación de Carlos V en Bolonia. Seis años después, el emperador volvió a Barcelona para preparar la expedición militar contra Túnez, en la que también participó Garcilaso.'
 		},
 
 		// El Mediterráneo
@@ -49,7 +49,7 @@
 			titulo: 'Una monarquía en el Mediterráneo',
 			// REVISAR: la llegada de libros italianos por mar a Barcelona
 			texto:
-				'Cerdeña, Sicilia y el reino de Nápoles pertenecían, como Cataluña, a la monarquía de Carlos V. Entre Barcelona e Italia el viaje por mar era frecuente, y por esa misma vía llegaban a la ciudad libros italianos.'
+				'En tiempos de Boscán, Cataluña, Cerdeña, Sicilia y el reino de Nápoles compartían un mismo soberano, Carlos V. A Barcelona llegaban mercancías de los puertos italianos y los libreros de la ciudad importaban libros impresos en lugares como Venecia. Con los libros, nuevas ideas.'
 		},
 		{
 			mapa: {
@@ -62,7 +62,7 @@
 			titulo: 'Juan Boscán',
 			// REVISAR: fecha de nacimiento (las propuestas van de 1487 a 1492)
 			texto:
-				'Juan Boscán nació en Barcelona a finales del siglo XV. Sirvió en la corte de Carlos V, donde fue ayo del joven duque de Alba, y murió en 1542. Su nombre encabeza la portada del libro que reunió sus poemas un año después.'
+				'Juan Boscán nació en Barcelona a finales del siglo XV, en el seno de una familia de la nobleza catalana. Pasó parte de su vida al servicio de la corte y fue preceptor de Fernando Álvarez de Toledo, el futuro gran duque de Alba. Murió en 1542, un año antes de que se publicaran sus poesías.'
 		},
 		{
 			mapa: {
@@ -76,7 +76,7 @@
 			},
 			titulo: 'Granada, 1526',
 			texto:
-				'Tras su boda en Sevilla, Carlos V pasó en Granada buena parte de 1526. Allí el embajador veneciano Andrea Navagero le preguntó a Boscán por qué no probaba a escribir en castellano sonetos y otras formas de los poetas italianos. Boscán lo contó años después en la carta a la duquesa de Soma que abre el segundo libro de sus obras.'
+				'En 1526, después de casarse en Sevilla, Carlos V e Isabel de Portugal se instalaron durante varios meses en Granada. Allí, mientras conversaba con Boscán sobre literatura, el embajador veneciano Andrea Navagero le sugirió que probara a escribir sonetos en castellano, como hacían los poetas italianos. Boscán recordó aquella conversación años después, en su carta a la duquesa de Soma.'
 		},
 		{
 			mapa: {
@@ -232,18 +232,6 @@
 				href: 'https://historia-hispanica.rah.es/biografias/52517-ana-giron-de-rebolledo',
 				texto: 'Su biografía en el Diccionario Biográfico de la Real Academia de la Historia'
 			}
-		},
-		{
-			imagen: 'soneto1543',
-			focus: { x: 0.5, y: 0.5, z: 1 },
-			titulo: 'Dulce soñar',
-			texto:
-				'Los sonetos de Boscán ocupan buena parte del segundo libro. Este se imprimió en el folio LIIII vuelto.'
-		},
-		{
-			imagen: 'soneto1543',
-			focus: { x: 0.5, y: 0.22, z: 2 },
-			texto: 'Boscán habla de un sueño feliz que se acaba al despertar.'
 		}
 	];
 </script>

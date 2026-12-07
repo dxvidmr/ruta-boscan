@@ -158,6 +158,46 @@ const media = {
 
 export type MediaKey = keyof typeof media;
 
+/**
+ * Páginas interiores del segundo libro (sonetos de Boscán), del mismo ejemplar de 1543.
+ * Se muestran juntas, en cuadrícula, antes de llegar al soneto «Dulce soñar». La página n de
+ * Internet Archive y el folio impreso se corresponden: n = 112 + 2 × (folio − 41), +1 si es
+ * vuelto.
+ */
+const folios: [n: number, folio: string][] = [
+	[112, 'XLI'],
+	[118, 'XLIIII'],
+	[124, 'XLVII'],
+	[130, 'L'],
+	[133, 'LI v'],
+	[136, 'LIII'],
+	[142, 'LVI'],
+	[145, 'LVII v'],
+	[160, 'LXV'],
+	[163, 'LXVI v'],
+	[166, 'LXVIII']
+];
+
+export const paginasInteriores = folios.map(
+	([n, folio]): Media & { src: string; folio: string } => {
+		const m: Media = {
+			file: `/media/obras-1543/interior/n${n}.jpg`,
+			width: 600,
+			height: 986,
+			title: `Las obras de Boscán…, f. ${folio}`,
+			author: 'Barcelona, Carles Amorós',
+			date: '1543',
+			source: {
+				label: 'Boston Public Library, vía Internet Archive',
+				url: `https://archive.org/details/lasobrasdeboscan00bosc_2/page/n${n}/mode/1up`
+			},
+			// REVISAR: condiciones de reproducción de la Boston Public Library
+			license: 'Dominio público'
+		};
+		return { ...m, folio, src: asset(m.file.slice(1) as Parameters<typeof asset>[0]) };
+	}
+);
+
 export function getMedia(key: MediaKey) {
 	const m: Media = media[key];
 	return { ...m, src: asset(m.file.slice(1) as Parameters<typeof asset>[0]) };

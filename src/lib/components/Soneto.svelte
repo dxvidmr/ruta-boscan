@@ -1,16 +1,22 @@
 <!--
-	El soneto «Dulce soñar» junto a su página de 1543, con la lectura grabada.
-	Se usa al final del recorrido de la portada y en la página del poema.
+	El soneto «Dulce soñar». Al llegar se ven juntas varias páginas de sonetos del segundo
+	libro; al bajar, la cámara se acerca a la del folio LIIII vuelto, que queda a la
+	izquierda, y a la derecha aparece la transcripción con la lectura grabada.
 -->
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
 	import PoemPlayer from './PoemPlayer.svelte';
 	import Credit from './Credit.svelte';
-	import { getMedia } from '#lib/content/media.ts';
+	import { getMedia, paginasInteriores } from '#lib/content/media.ts';
 
 	let { id }: { id?: string } = $props();
 
 	const pagina = getMedia('soneto1543');
+
+	// Cuadrícula en orden de folios: las seis primeras antes del soneto, que abre la segunda fila
+	const antes = paginasInteriores.slice(0, 6);
+	const despues = paginasInteriores.slice(6);
 
 	// Transcripción modernizada provisional del texto de 1543 (f. LIIII v): deberá ajustarse a la
 	// edición que elijan los investigadores.
@@ -33,95 +39,229 @@
 
 	// Se rellenan tras grabar, con el modo ?marcar
 	const tiempos: number[] = [];
+
+	let seccion: HTMLElement;
+	let escena: HTMLElement;
+	let objetivo: HTMLImageElement;
+	/** 0: cuadrícula · 1: el soneto a la izquierda y la transcripción a la derecha */
+	let estado = $state(0);
+	let camara = $state('none');
+
+	/** Encuadre que lleva la página del soneto a la mitad izquierda, a casi toda la altura */
+	function medir() {
+		const W = escena.clientWidth;
+		const H = escena.clientHeight;
+		const ancho = W > 800 ? W * 0.46 : W;
+		const alto = (W > 800 ? 0.84 : 0.5) * H;
+		const s = alto / objetivo.offsetHeight;
+		const w = objetivo.offsetWidth * s;
+		const x = Math.max(16, (ancho - w) / 2);
+		const y = W > 800 ? (H - alto) / 2 + H * 0.02 : H * 0.08;
+		camara = `translate(${x - objetivo.offsetLeft * s}px, ${y - objetivo.offsetTop * s}px) scale(${s})`;
+	}
+
+	onMount(() => {
+		const actualizar = () => {
+			const recorrido = -seccion.getBoundingClientRect().top;
+			estado = recorrido > innerHeight * 0.45 ? 1 : 0;
+		};
+		medir();
+		actualizar();
+		const ro = new ResizeObserver(medir);
+		ro.observe(escena);
+		addEventListener('scroll', actualizar, { passive: true });
+		return () => {
+			ro.disconnect();
+			removeEventListener('scroll', actualizar);
+		};
+	});
 </script>
 
-<section class="soneto" {id} aria-label="Soneto «Dulce soñar y dulce congojarme»">
-	<figure class="pagina">
-		<img
-			src={pagina.src}
-			alt="El soneto «Dulce soñar y dulce congoxarme» en la edición de Barcelona de 1543, folio LIIII vuelto"
-			width={pagina.width}
-			height={pagina.height}
-			loading="lazy"
-		/>
-		<figcaption><Credit media={pagina} /></figcaption>
-	</figure>
+<section
+	class="soneto"
+	class:cerca={estado === 1}
+	{id}
+	aria-label="Soneto «Dulce soñar y dulce congojarme»"
+	bind:this={seccion}
+>
+	<div class="escena" bind:this={escena}>
+		<div class="mesa" style:transform={estado === 1 ? camara : 'none'}>
+			{#each antes as p (p.src)}
+				<img
+					class="hoja"
+					src={p.src}
+					alt="Página del segundo libro, f. {p.folio}"
+					width={p.width}
+					height={p.height}
+					loading="lazy"
+				/>
+			{/each}
+			<img
+				class="hoja objetivo"
+				bind:this={objetivo}
+				src={pagina.src}
+				alt="El soneto «Dulce soñar y dulce congoxarme» en la edición de Barcelona de 1543, folio LIIII vuelto"
+				width={pagina.width}
+				height={pagina.height}
+				onload={medir}
+			/>
+			{#each despues as p (p.src)}
+				<img
+					class="hoja"
+					src={p.src}
+					alt="Página del segundo libro, f. {p.folio}"
+					width={p.width}
+					height={p.height}
+					loading="lazy"
+				/>
+			{/each}
+		</div>
 
-	<div class="texto">
-		<PoemPlayer
-			{versos}
-			{tiempos}
-			estrofas={[3, 7, 10]}
-			audio={asset('media/audio/dulce-sonar.m4a' as Parameters<typeof asset>[0])}
-		/>
-		<p class="fuente caption">
-			<i>Las obras de Boscán y algunas de Garcilasso de la Vega</i>, Barcelona, Carles Amorós, 1543,
-			f. LIIII v. Texto con grafía modernizada.
+		<p class="rotulo">
+			Los sonetos de Boscán ocupan buena parte del segundo libro. Uno de ellos empieza «Dulce soñar
+			y dulce congoxarme».
 		</p>
+
+		<div class="lectura" inert={estado === 0}>
+			<PoemPlayer
+				{versos}
+				{tiempos}
+				estrofas={[3, 7, 10]}
+				audio={asset('media/audio/dulce-sonar.m4a' as Parameters<typeof asset>[0])}
+			/>
+			<div class="fuente caption">
+				<p>
+					<i>Las obras de Boscán y algunas de Garcilasso de la Vega</i>, Barcelona, Carles Amorós,
+					1543, f. LIIII v. Texto con grafía modernizada.
+				</p>
+				<Credit media={pagina} />
+			</div>
+		</div>
 	</div>
 </section>
 
 <style>
+	/* Alto de la sección: el recorrido de scroll durante el que la escena queda fija */
 	.soneto {
-		display: grid;
-	}
-
-	/* La página impresa, en vitrina: solo la mitad superior, donde está el soneto */
-	.pagina {
-		display: grid;
-		justify-items: center;
-		align-content: center;
-		gap: var(--space-s);
-		padding: var(--space-2xl) var(--gutter) var(--space-l);
+		position: relative;
+		height: 260svh;
 		background: var(--night);
-	}
-
-	.pagina img {
-		width: 100%;
-		max-width: 34rem;
-		height: auto;
-		aspect-ratio: 2206 / 1620;
-		object-fit: cover;
-		object-position: top;
-	}
-
-	.pagina figcaption {
-		max-width: 34rem;
-		color: var(--night-ink-soft);
-	}
-
-	.pagina :global(.credit) {
-		color: inherit;
-	}
-
-	.pagina :global(.credit a) {
 		color: var(--night-ink);
 	}
 
-	.texto {
+	.escena {
+		position: sticky;
+		top: 0;
+		height: 100svh;
+		overflow: hidden;
+	}
+
+	/* Las páginas, sobre la mesa: seis por fila */
+	.mesa {
+		position: absolute;
+		inset: 0;
 		display: grid;
-		justify-items: center;
+		grid-template-columns: repeat(6, auto);
+		place-content: center;
+		gap: 1.4svh;
+		padding: 6svh var(--gutter) 12svh;
+		transform-origin: 0 0;
+		transition: transform 1800ms var(--ease-in-out);
+	}
+
+	/* Altas como para que quepan dos filas y, a lo ancho, las seis columnas */
+	.hoja {
+		height: min(36svh, calc((100vw - 2 * var(--gutter) - 7svh) / 6 / 0.609));
+		width: auto;
+		max-width: none;
+		box-shadow: 0 0.6rem 1.4rem -0.6rem rgb(0 0 0 / 0.6);
+		transition: opacity 900ms var(--ease-out);
+	}
+
+	.cerca .hoja:not(.objetivo) {
+		opacity: 0;
+	}
+
+	.rotulo {
+		position: absolute;
+		left: 50%;
+		bottom: 4svh;
+		translate: -50% 0;
+		width: min(42rem, calc(100% - 2 * var(--gutter)));
+		text-align: center;
+		font-size: var(--text-lg);
+		line-height: var(--leading-snug);
+		transition: opacity 600ms var(--ease-out);
+	}
+
+	.cerca .rotulo {
+		opacity: 0;
+	}
+
+	/* La transcripción, a la derecha del soneto: aparece cuando la cámara ha llegado */
+	.lectura {
+		/* El cuerpo de los versos se ajusta a la altura de la pantalla para que el soneto
+		   quepa entero */
+		--text-xl: clamp(1rem, 2.7svh, 1.5rem);
+		--space-xl: clamp(1rem, 3svh, 2.5rem);
+		position: absolute;
+		inset: 0 var(--gutter) 0 46%;
+		display: grid;
 		align-content: center;
-		gap: var(--space-xl);
-		padding: var(--space-2xl) var(--gutter) var(--space-xl);
+		justify-items: start;
+		gap: var(--space-l);
+		padding-block: 5rem var(--space-l);
+		overflow-y: auto;
+		opacity: 0;
+		translate: 1.5rem 0;
+		transition:
+			opacity 700ms var(--ease-out),
+			translate 700ms var(--ease-out);
+	}
+
+	.cerca .lectura {
+		opacity: 1;
+		translate: 0 0;
+		transition-delay: 1300ms;
 	}
 
 	.fuente {
 		max-width: var(--measure);
-		text-align: center;
+		color: var(--night-ink-soft);
 	}
 
-	@media (min-width: 64rem) {
-		.soneto {
-			grid-template-columns: 2fr 3fr;
-			min-height: 100svh;
+	.fuente :global(.credit) {
+		margin-top: 0.3em;
+		color: inherit;
+	}
+
+	.fuente :global(.credit a) {
+		color: var(--night-ink);
+	}
+
+	/* En pantallas estrechas el soneto queda arriba y la transcripción debajo */
+	@media (max-width: 50rem) {
+		.mesa {
+			grid-template-columns: repeat(4, auto);
 		}
 
-		.pagina {
-			position: sticky;
-			top: 0;
-			min-height: 100svh;
-			align-self: start;
+		.hoja {
+			height: 22svh;
+		}
+
+		.lectura {
+			inset: 58svh var(--gutter) 0;
+			align-content: start;
+			padding-block: 0 var(--space-l);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mesa,
+		.hoja,
+		.lectura {
+			transition-duration: 0ms !important;
+			transition-delay: 0ms !important;
 		}
 	}
 </style>
