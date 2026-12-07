@@ -142,10 +142,26 @@
 	}
 
 	/* La primera tarjeta llega desde abajo mientras la portada se desvanece */
+	/* La primera tarjeta sube mientras se desvanece la portada y llega al tercio superior
+	   justo cuando termina (a 0,75 pantallas de scroll). Ahí se queda fija durante media
+	   pantalla de scroll, para leerla, y luego sigue subiendo como las demás. */
 	.with-intro .step:first-child {
-		padding-top: 60svh;
+		flex-direction: column;
+		align-items: flex-start;
+		min-height: 0;
+		padding-top: 105svh;
 		/* Al saltar aquí desde el índice se llega con la portada ya desvanecida */
 		scroll-margin-top: -75svh;
+	}
+
+	.with-intro .step:first-child::after {
+		content: '';
+		height: 55svh;
+	}
+
+	.with-intro .step:first-child .card {
+		position: sticky;
+		top: 30svh;
 	}
 
 	.intro-shell {
@@ -234,13 +250,6 @@
 
 		.card {
 			max-width: 32rem;
-		}
-
-		/* Aquí la tarjeta se apoya abajo: el paso se alarga para que termine de subir
-		   justo cuando la portada acaba de desvanecerse (a 0,75 pantallas de scroll). */
-		.with-intro .step:first-child {
-			min-height: 175svh;
-			padding-bottom: 8svh;
 		}
 	}
 
