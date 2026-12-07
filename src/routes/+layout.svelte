@@ -7,6 +7,7 @@
 	import '#lib/styles/tokens.css';
 	import '#lib/styles/base.css';
 	import Navegacion from '#lib/components/Navegacion.svelte';
+	import Cargando from '#lib/components/Cargando.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -16,6 +17,7 @@
 	<title>Boscán y la Barcelona del Renacimiento</title>
 </svelte:head>
 
+<Cargando />
 <Navegacion />
 
 {@render children()}
