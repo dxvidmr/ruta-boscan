@@ -87,6 +87,43 @@ button {
 	color: inherit;
 }
 
+.boton-barra {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-3xs);
+	min-height: 2rem;
+	padding-inline: var(--space-2xs);
+	border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+	border-radius: 0.2rem;
+	background: transparent;
+	color: inherit;
+	font-family: var(--font-sans);
+	font-size: var(--text-xs);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.boton-barra:not(.boton-barra--sin-marco):hover,
+.boton-barra:not(.boton-barra--sin-marco)[aria-expanded='true'],
+details[open] > .boton-barra:not(.boton-barra--sin-marco) {
+	background: color-mix(in srgb, currentColor 12%, transparent);
+	border-color: currentColor;
+}
+
+.boton-barra--sin-marco {
+	padding-inline: var(--space-3xs);
+	border: 0;
+	border-radius: 0;
+}
+
+.boton-barra--sin-marco:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
 /* ── Utilidades tipográficas compartidas ─────────────────────── */
 
 /* Rótulos, metadatos, pies: la sans, pequeña y en versalitas espaciadas */

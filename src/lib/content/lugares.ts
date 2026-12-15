@@ -1,3 +1,5 @@
+import type { Idioma } from '#lib/i18n/index.ts';
+
 export type Lugar = {
 	id: string;
 	nombre: string;
@@ -142,3 +144,19 @@ export const lugares: Lugar[] = [
 		escala: 'ciudad'
 	}
 ];
+const rotulos: Record<Idioma, Readonly<Record<string, string | undefined>>> = {
+	es: {},
+	ca: {
+		Valencia: 'València',
+		Nápoles: 'Nàpols',
+		Venecia: 'Venècia',
+		'ciutat-vella': 'La ciutat de Boscà',
+		'lledo-regomir': 'Carrers de Lledó i del Regomir',
+		llibreteria: 'Entorn de la Llibreteria',
+		portaferrissa: 'Portaferrissa i la Casa Gralla'
+	}
+};
+
+export function rotuloLugar(id: string, nombre: string, idioma: Idioma) {
+	return rotulos[idioma][id] ?? nombre;
+}

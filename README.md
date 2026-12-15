@@ -25,6 +25,15 @@ El plano de 1806 se coloca sobre el mapa con las esquinas de `src/lib/content/pl
 `FacsimileViewer` (visor libre de alta resolución) y `CompareSlider` (antes / ahora) no se usan
 ahora mismo, pero se conservan para incorporarlos al recorrido.
 
+### Idiomas de la demo
+
+El selector de idioma está a la izquierda de «Índice» y también dentro del panel.
+La elección se guarda en el navegador.
+Para abrir directamente la versión catalana, se puede añadir `?lang=ca` a la URL de la
+portada, antes del ancla si la hay (`?lang=ca#libro`). La interfaz se traduce en
+`src/lib/i18n/interfaz.ts` y la narración en los archivos `src/lib/i18n/relato-*.ts`.
+Las traducciones del recorrido usan las mismas claves, anclas y escenas.
+
 ### Añadir la grabación del poema
 
 1. Guardar el audio como `static/media/audio/dulce-sonar.m4a` (sirve el formato del móvil).

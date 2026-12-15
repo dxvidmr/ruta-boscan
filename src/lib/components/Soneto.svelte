@@ -9,10 +9,13 @@
 	import PoemPlayer from './PoemPlayer.svelte';
 	import Credit from './Credit.svelte';
 	import { getMedia, paginasInteriores } from '#lib/content/media.ts';
+	import { idioma } from '#lib/i18n/index.ts';
+	import { interfaz } from '#lib/i18n/interfaz.ts';
 
 	let { id }: { id?: string } = $props();
 
-	const pagina = getMedia('soneto1543');
+	const ui = $derived(interfaz[$idioma]);
+	const pagina = $derived(getMedia('soneto1543', $idioma));
 
 	// Cuadrícula en orden de folios: las seis primeras antes del soneto, que abre la segunda fila
 	const antes = paginasInteriores.slice(0, 6);
@@ -77,20 +80,14 @@
 	});
 </script>
 
-<section
-	class="soneto"
-	class:cerca={estado === 1}
-	{id}
-	aria-label="Soneto «Dulce soñar y dulce congojarme»"
-	bind:this={seccion}
->
+<section class="soneto" class:cerca={estado === 1} {id} aria-label={ui.soneto} bind:this={seccion}>
 	<div class="escena" bind:this={escena}>
 		<div class="mesa" style:transform={estado === 1 ? camara : 'none'}>
 			{#each antes as p (p.src)}
 				<img
 					class="hoja"
 					src={p.src}
-					alt="Página del segundo libro, f. {p.folio}"
+					alt="{ui.folio} {p.folio}"
 					width={p.width}
 					height={p.height}
 					loading="lazy"
@@ -100,7 +97,7 @@
 				class="hoja objetivo"
 				bind:this={objetivo}
 				src={pagina.src}
-				alt="El soneto «Dulce soñar y dulce congoxarme» en la edición de Barcelona de 1543, folio LIIII vuelto"
+				alt={ui.paginaSoneto}
 				width={pagina.width}
 				height={pagina.height}
 				onload={medir}
@@ -109,7 +106,7 @@
 				<img
 					class="hoja"
 					src={p.src}
-					alt="Página del segundo libro, f. {p.folio}"
+					alt="{ui.folio} {p.folio}"
 					width={p.width}
 					height={p.height}
 					loading="lazy"
@@ -118,21 +115,21 @@
 		</div>
 
 		<p class="rotulo">
-			El segundo libro reúne los sonetos y las canciones que Boscán escribió siguiendo los modelos
-			italianos.
+			{ui.libroSegundo}
 		</p>
 
 		<div class="lectura" inert={estado === 0}>
 			<PoemPlayer
 				{versos}
 				{tiempos}
+				lenguaVersos="es"
 				estrofas={[3, 7, 10]}
 				audio={asset('media/audio/dulce-sonar.m4a' as Parameters<typeof asset>[0])}
 			/>
 			<div class="fuente caption">
 				<p>
-					<i>Las obras de Boscán y algunas de Garcilasso de la Vega</i>, Barcelona, Carles Amorós,
-					1543, f. LIIII v. Texto con grafía modernizada.
+					<i lang="es">Las obras de Boscán y algunas de Garcilasso de la Vega</i>, Barcelona, Carles
+					Amorós, 1543, f. LIIII v. {ui.grafia}
 				</p>
 				<Credit media={pagina} />
 			</div>

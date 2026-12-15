@@ -43,13 +43,16 @@
 </script>
 
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import Scrolly from './Scrolly.svelte';
 	import FocusImage from './FocusImage.svelte';
 	import Credit from './Credit.svelte';
 	import Certeza from './Certeza.svelte';
 	import MapScene from './MapScene.svelte';
 	import { getMedia } from '#lib/content/media.ts';
+	import { getControlPlano } from '#lib/content/control-plano.ts';
+	import { idioma } from '#lib/i18n/index.ts';
+	import { interfaz } from '#lib/i18n/interfaz.ts';
 
 	let {
 		pasos,
@@ -71,9 +74,10 @@
 	}
 
 	let active = $state(0);
+	const ui = $derived(interfaz[$idioma]);
 	const actual = $derived(pasos[active]);
 	const imagenes = $derived([...new Set(pasos.flatMap((p) => (p.imagen ? [p.imagen] : [])))]);
-	const documento = $derived(actual.documento ? getMedia(actual.documento) : undefined);
+	const documento = $derived(actual.documento ? getMedia(actual.documento, $idioma) : undefined);
 
 	// El mapa sigue montado aunque no se vea: mientras está oculto espera en la vista del
 	// siguiente paso de mapa, para entrar ya encuadrado.
@@ -100,6 +104,15 @@
 	// Mezcla elegida con el control entre el plano de 1806 y las calles de hoy. Cada paso
 	// empieza con la suya.
 	let mezcla = $state<number | undefined>();
+	let mapaListo = $state(false);
+	const controlPlano = getControlPlano();
+
+	function cambiarMezcla(valor: number) {
+		mezcla = valor;
+	}
+
+	onMount(() => () => controlPlano.set(undefined));
+
 	/** Créditos desplegados con un clic (también se abren al pasar el ratón) */
 	let fuenteAbierta = $state(false);
 	$effect(() => {
@@ -108,15 +121,24 @@
 		fuenteAbierta = false;
 	});
 
+	$effect(() => {
+		const mapa = actual.mapa;
+		controlPlano.set(
+			mapaListo && mapa?.plano && !actual.documento
+				? { valor: mezcla ?? mapa.calles ?? 0, cambiar: cambiarMezcla }
+				: undefined
+		);
+	});
+
 	const creditos = $derived(
 		[
 			actual.mapa
 				? actual.mapa.plano
-					? getMedia('plano1806')
+					? getMedia('plano1806', $idioma)
 					: undefined
-				: actual.imagen && getMedia(actual.imagen),
+				: actual.imagen && getMedia(actual.imagen, $idioma),
 			documento,
-			actual.miniatura && getMedia(actual.miniatura)
+			actual.miniatura && getMedia(actual.miniatura, $idioma)
 		].filter((m) => m !== undefined)
 	);
 </script>
@@ -132,7 +154,7 @@
 >
 	{#snippet graphic()}
 		{#each imagenes as key (key)}
-			{@const m = getMedia(key)}
+			{@const m = getMedia(key, $idioma)}
 			{@const e = encuadre(key)}
 			<div
 				class="layer"
@@ -161,24 +183,14 @@
 				class:visible={actual.mapa || actual.acercamiento}
 				aria-hidden={!actual.mapa}
 			>
-				<MapScene vista={vistaMapa} activa={Boolean(actual.mapa || actual.acercamiento)} {mezcla} />
+				<MapScene
+					vista={vistaMapa}
+					activa={Boolean(actual.mapa || actual.acercamiento)}
+					{mezcla}
+					bind:listo={mapaListo}
+				/>
 				{#if actual.mapa && actual.documento}<div class="velo"></div>{/if}
 			</div>
-		{/if}
-		{#if actual.mapa?.plano && !actual.documento}
-			<label class="mezcla">
-				<span>1806</span>
-				<input
-					type="range"
-					min="0"
-					max="1"
-					step="0.01"
-					value={mezcla ?? actual.mapa.calles ?? 0}
-					oninput={(e) => (mezcla = e.currentTarget.valueAsNumber)}
-					aria-label="Calles de hoy sobre el plano de 1806"
-				/>
-				<span>Hoy</span>
-			</label>
 		{/if}
 		{#if documento}
 			{#key documento.src}
@@ -202,7 +214,7 @@
 				<button
 					type="button"
 					class="icono-fuente"
-					aria-label="Fuente de la imagen"
+					aria-label={ui.fuente}
 					aria-expanded={fuenteAbierta}
 					onclick={() => (fuenteAbierta = !fuenteAbierta)}
 				>
@@ -217,9 +229,11 @@
 
 	{#snippet step(p: Paso)}
 		{#if p.titulo}<h2>{p.titulo}</h2>{/if}
-		{#if p.cita}<blockquote class="antigua">«{p.cita}»</blockquote>{/if}
+		{#if p.cita}<blockquote class="antigua" lang="es">«{p.cita}»</blockquote>{/if}
 		<p>
-			{#each tramos(p.texto) as { t, cursiva }, i (i)}{#if cursiva}<i>{t}</i>{:else}{t}{/if}{/each}
+			{#each tramos(p.texto) as { t, cursiva }, i (i)}{#if cursiva}<i lang="es">
+						{t}
+					</i>{:else}{t}{/if}{/each}
 		</p>
 		{#if p.certeza}<Certeza nivel={p.certeza} />{/if}
 		{#if p.enlace}
@@ -228,7 +242,7 @@
 			<a class="enlace" href={p.enlace.href} target="_blank" rel="noopener">{p.enlace.texto}</a>
 		{/if}
 		{#if p.miniatura}
-			{@const m = getMedia(p.miniatura)}
+			{@const m = getMedia(p.miniatura, $idioma)}
 			<figure class="miniatura">
 				<img src={m.src} alt={m.title} width={m.width} height={m.height} loading="lazy" />
 				<figcaption>{m.title}, {m.date}</figcaption>
@@ -370,30 +384,6 @@
 		margin-top: var(--space-xs);
 	}
 
-	/* Control para mezclar el plano de 1806 con las calles actuales */
-	.mezcla {
-		position: absolute;
-		top: 4.5rem;
-		right: var(--gutter);
-		display: flex;
-		align-items: center;
-		gap: var(--space-xs);
-		padding: 0.5em 0.9em;
-		background: color-mix(in oklab, var(--paper) 90%, transparent);
-		box-shadow: 0 0.5rem 1.5rem -0.75rem rgb(0 0 0 / 0.35);
-		font-family: var(--font-sans);
-		font-size: var(--text-xs);
-		letter-spacing: 0.04em;
-		color: var(--ink-soft);
-		animation: reveal-document var(--duration) var(--ease-out) both;
-	}
-
-	.mezcla input {
-		width: 9rem;
-		accent-color: var(--rubric);
-		cursor: pointer;
-	}
-
 	/* Cartela sobre la imagen: franja de noche para que se lea sobre cualquier fondo,
 	   en el lado contrario al de las tarjetas. */
 	/* Fuente de la imagen: un botón pequeño en la esquina; el texto se despliega al pasar
@@ -497,10 +487,6 @@
 		.miniatura {
 			left: var(--space-s);
 			width: min(12rem, 65%);
-		}
-
-		.mezcla {
-			top: calc(var(--space-s) * 2 + 1.4rem);
 		}
 
 		.graphic-credit,

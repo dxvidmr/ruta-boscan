@@ -7,17 +7,13 @@
 </script>
 
 <script lang="ts">
-	let { nivel }: { nivel: Nivel } = $props();
+	import { idioma } from '#lib/i18n/index.ts';
+	import { interfaz } from '#lib/i18n/interfaz.ts';
 
-	const textos: Record<Nivel, string> = {
-		documentado: 'Documentado',
-		probable: 'Probable',
-		comparable: 'Por comparación',
-		ilustrativo: 'Ilustrativo'
-	};
+	let { nivel }: { nivel: Nivel } = $props();
 </script>
 
-<span class="certeza label {nivel}">{textos[nivel]}</span>
+<span class="certeza label {nivel}">{interfaz[$idioma].certeza[nivel]}</span>
 
 <style>
 	.certeza {

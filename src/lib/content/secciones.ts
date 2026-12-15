@@ -6,27 +6,27 @@ export const secciones = [
 	{
 		id: 'barcelona',
 		numero: 'I',
-		titulo: 'Barcelona desde el mar'
+		titulo: { es: 'Barcelona desde el mar', ca: 'Barcelona des del mar' }
 	},
 	{
 		id: 'mediterraneo',
 		numero: 'II',
-		titulo: 'De Granada a Nápoles'
+		titulo: { es: 'De Granada a Nápoles', ca: 'De Granada a Nàpols' }
 	},
 	{
 		id: 'ciudad',
 		numero: 'III',
-		titulo: 'Por las calles de Boscán'
+		titulo: { es: 'Por las calles de Boscán', ca: 'Pels carrers de Boscà' }
 	},
 	{
 		id: 'libro',
 		numero: 'IV',
-		titulo: 'En el taller de Carles Amorós'
+		titulo: { es: 'En el taller de Carles Amorós', ca: 'Al taller de Carles Amorós' }
 	},
 	{
 		id: 'soneto',
 		numero: 'V',
-		titulo: 'Dulce soñar'
+		titulo: { es: 'Dulce soñar', ca: 'Dulce soñar' }
 	}
 ] as const;
 

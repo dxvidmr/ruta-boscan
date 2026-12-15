@@ -4,11 +4,18 @@
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import SelectorIdioma from './SelectorIdioma.svelte';
+	import { getControlPlano } from '#lib/content/control-plano.ts';
 	import { secciones, type Seccion } from '#lib/content/secciones.ts';
+	import { idioma } from '#lib/i18n/index.ts';
+	import { interfaz } from '#lib/i18n/interfaz.ts';
 
 	let dialog: HTMLDialogElement;
 	let abierto = $state(false);
 	let actual = $state<Seccion | undefined>();
+	const ui = $derived(interfaz[$idioma]);
+	const inicio = $derived(resolve('/') + ($idioma === 'ca' ? '?lang=ca' : ''));
+	const controlPlano = getControlPlano();
 
 	/** La sección que se está leyendo: la última cuyo comienzo ya ha pasado por la pantalla */
 	function seccionActual() {
@@ -31,33 +38,64 @@
 	}
 </script>
 
-<nav class="bar" aria-label="Navegación principal">
-	<a class="home label" href={resolve('/')}>Boscán y la Barcelona del Renacimiento</a>
-	<button class="label" onclick={abrir} aria-haspopup="dialog" aria-expanded={abierto}>
-		Índice
-	</button>
+<nav class="bar" aria-label={ui.navegacion}>
+	<a class="home label" href={inicio} aria-label={`${ui.inicio} · ${ui.titulo}`}>{ui.titulo}</a>
+	{#if $controlPlano}
+		<label class="plano">
+			<span>1806</span>
+			<input
+				type="range"
+				min="0"
+				max="1"
+				step="0.01"
+				value={$controlPlano.valor}
+				oninput={(e) => $controlPlano?.cambiar(e.currentTarget.valueAsNumber)}
+				aria-label={ui.calles}
+			/>
+			<span>{ui.hoy}</span>
+		</label>
+	{/if}
+	<div class="accesos">
+		<SelectorIdioma />
+		<button
+			type="button"
+			class="boton-barra boton-barra--sin-marco boton-indice"
+			onclick={abrir}
+			aria-haspopup="dialog"
+			aria-expanded={abierto}
+		>
+			{ui.indice}
+		</button>
+	</div>
 </nav>
 
 <!-- Un clic en el fondo (fuera del panel) también cierra; con teclado, Esc -->
 <dialog
 	bind:this={dialog}
 	class="indice"
-	aria-label="Índice"
+	aria-label={ui.indice}
 	onclose={() => (abierto = false)}
 	onclick={(e) => e.target === dialog && cerrar()}
 >
 	<div class="panel">
-		<button class="cerrar label" onclick={cerrar}>Cerrar</button>
+		<div class="panel-cabecera">
+			<SelectorIdioma />
+			<button type="button" class="boton-barra boton-barra--sin-marco boton-indice" onclick={cerrar}>
+				{ui.cerrar}
+			</button>
+		</div>
 		<ol>
 			{#each secciones as s (s.id)}
 				<li>
 					<a
-						href="{resolve('/')}#{s.id}"
+						href="{inicio}#{s.id}"
 						aria-current={actual === s.id ? 'location' : undefined}
 						onclick={cerrar}
 					>
 						<span class="numero antigua">{s.numero}</span>
-						<span class="nombre">{s.titulo}</span>
+						<span class="nombre" lang={s.id === 'soneto' ? 'es' : undefined}>
+							{s.titulo[$idioma]}
+						</span>
 					</a>
 				</li>
 			{/each}
@@ -75,9 +113,9 @@
 		position: fixed;
 		inset: 0 0 auto;
 		z-index: 10;
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		align-items: center;
 		gap: var(--space-s);
 		padding: var(--space-s) var(--gutter) var(--space-m);
 		color: var(--night-ink);
@@ -107,35 +145,76 @@
 	}
 
 	.home {
+		grid-column: 1;
+		color: inherit;
 		text-decoration: none;
 	}
 
-	/* En el móvil el título cabe en una línea con algo menos de espaciado */
-	/* En el móvil el título entero cabe en una línea: la letra se ajusta al ancho */
-	@media (max-width: 40rem) {
+	.accesos {
+		grid-column: 3;
+		display: flex;
+		align-items: center;
+		gap: var(--space-s);
+	}
+
+	.boton-indice {
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-caps);
+	}
+
+	.plano {
+		grid-column: 2;
+		display: flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		min-height: 2rem;
+		padding-inline: var(--space-2xs);
+		border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+		border-radius: 0.2rem;
+		font-family: var(--font-sans);
+		font-size: var(--text-xs);
+	}
+
+	.plano input {
+		width: clamp(5rem, 11vw, 9rem);
+		margin: 0;
+		accent-color: var(--night-ink);
+		cursor: pointer;
+	}
+
+	@media (max-width: 46rem) {
 		.bar {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		.accesos {
+			grid-area: 1 / 2;
+		}
+
+		.plano {
+			grid-area: 2 / 1 / auto / -1;
+			justify-self: end;
+		}
+
+		.plano input {
+			width: clamp(6rem, 28vw, 9rem);
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.bar,
+		.accesos {
 			gap: var(--space-xs);
 		}
 
-		.home,
-		.bar button {
+		.home {
 			white-space: nowrap;
 			font-size: min(0.6875rem, 2.6vw);
 			letter-spacing: 0.04em;
-		}
-
-		.home {
 			min-width: 0;
 			overflow: hidden;
 			text-overflow: ellipsis;
 		}
-	}
-
-	.bar button {
-		padding: 0;
-		border: 0;
-		background: none;
-		cursor: pointer;
 	}
 
 	/* Panel lateral sobre papel */
@@ -175,13 +254,13 @@
 		padding: var(--space-s) var(--gutter) var(--space-2xl);
 	}
 
-	.cerrar {
-		justify-self: end;
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--ink-soft);
-		cursor: pointer;
+	.panel-cabecera {
+		--desplegable-inicio: 0;
+		--desplegable-fin: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-xs);
 	}
 
 	ol {

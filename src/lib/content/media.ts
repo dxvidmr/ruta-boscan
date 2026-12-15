@@ -4,6 +4,7 @@
  * (Más adelante pasará a ficheros YAML validados en el build.)
  */
 import { asset } from '$app/paths';
+import type { Idioma } from '#lib/i18n/index.ts';
 
 export type Media = {
 	file: string;
@@ -172,6 +173,20 @@ const media = {
 
 export type MediaKey = keyof typeof media;
 
+const titulosCa: Record<MediaKey, string> = {
+	wyngaerde: 'Vista de Barcelona',
+	wyngaerdeDibujo: 'Dibuix preparatori per a la vista de Barcelona',
+	braun: 'Barcelona, a Civitates orbis terrarum',
+	napoles: 'Nàpols, a Civitates orbis terrarum',
+	granada: 'Granada, a Civitates orbis terrarum',
+	portada1543: 'Las obras de Boscán y algunas de Garcilasso de la Vega, portada',
+	privilegio1543: 'Las obras de Boscán…, privilegi reial',
+	folio1: 'Las obras de Boscán…, foli I',
+	soneto1543: 'Las obras de Boscán…, f. LIIII v: sonet «Dulce soñar y dulce congoxarme»',
+	plano1806: 'Plànol de la ciutat i del port de Barcelona',
+	casaGralla: 'Façana de la Casa Gralla, carrer de la Portaferrissa'
+};
+
 /**
  * Páginas interiores del segundo libro (sonetos de Boscán), del mismo ejemplar de 1543.
  * Se muestran juntas, en cuadrícula, antes de llegar al soneto «Dulce soñar». La página n de
@@ -212,9 +227,21 @@ export const paginasInteriores = folios.map(
 	}
 );
 
-export function getMedia(key: MediaKey) {
+export function getMedia(key: MediaKey, idioma: Idioma = 'es') {
 	const m: Media = media[key];
-	return { ...m, src: asset(m.file.slice(1) as Parameters<typeof asset>[0]) };
+	const src = asset(m.file.slice(1) as Parameters<typeof asset>[0]);
+	if (idioma === 'ca') {
+		return {
+			...m,
+			src,
+			title: titulosCa[key],
+			author: m.author?.replace(' y ', ' i '),
+			date: m.date?.replace(/^h\. /, 'c. '),
+			source: { ...m.source, label: m.source.label.replace('vía ', 'via ') },
+			license: m.license === 'Dominio público' ? 'Domini públic' : m.license
+		};
+	}
+	return { ...m, src };
 }
 
 export function credit(m: Media) {

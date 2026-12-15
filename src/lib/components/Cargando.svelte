@@ -5,6 +5,10 @@
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { idioma } from '#lib/i18n/index.ts';
+	import { interfaz } from '#lib/i18n/interfaz.ts';
+
+	const ui = $derived(interfaz[$idioma]);
 
 	/** Pasado este tiempo se entra aunque falte algo por cargar */
 	const ESPERA_MAXIMA = 15000;
@@ -55,9 +59,9 @@
 		aria-live="polite"
 		ontransitionend={() => cargado && (retirado = true)}
 	>
-		<p class="titulo">Boscán y la Barcelona<br />del Renacimiento</p>
+		<p class="titulo">{ui.portada[0]}<br />{ui.portada[1]}</p>
 		<span class="barra" aria-hidden="true"></span>
-		<span class="visually-hidden">{cargado ? 'Cargado' : 'Cargando'}</span>
+		<span class="visually-hidden">{cargado ? ui.cargado : ui.cargando}</span>
 	</div>
 {/if}
 

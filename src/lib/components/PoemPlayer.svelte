@@ -5,17 +5,21 @@
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { idioma } from '#lib/i18n/index.ts';
+	import { interfaz } from '#lib/i18n/interfaz.ts';
 
 	let {
 		versos,
 		tiempos = [],
 		audio: audioSrc,
+		lenguaVersos,
 		estrofas = []
 	}: {
 		versos: string[];
 		/** Segundo en que empieza cada verso */
 		tiempos?: number[];
 		audio: string;
+		lenguaVersos?: string;
 		/** Índices de verso tras los que va un blanco de estrofa */
 		estrofas?: number[];
 	} = $props();
@@ -26,6 +30,7 @@
 	let t = $state(0);
 	let marcar = $state(false);
 	let marcas = $state<number[]>([]);
+	const ui = $derived(interfaz[$idioma]);
 
 	const actual = $derived.by(() => {
 		if (!sonando && t === 0) return -1;
@@ -63,6 +68,7 @@
 <audio
 	bind:this={audio}
 	src={audioSrc}
+	lang={lenguaVersos}
 	preload="metadata"
 	bind:currentTime={t}
 	onloadedmetadata={() => (disponible = true)}
@@ -77,14 +83,14 @@
 <div class="poema" class:sonando>
 	{#if disponible}
 		<div class="control">
-			<button onclick={alternar} aria-label={sonando ? 'Pausar lectura' : 'Escuchar el poema'}>
+			<button onclick={alternar} aria-label={sonando ? ui.pausarLectura : ui.escucharPoema}>
 				<span class="icono" aria-hidden="true">{sonando ? '❚❚' : '▶'}</span>
-				<span>{sonando ? 'Pausar' : 'Escuchar'}</span>
+				<span>{sonando ? ui.pausar : ui.escuchar}</span>
 			</button>
 		</div>
 	{/if}
 
-	<div class="versos">
+	<div class="versos" lang={lenguaVersos}>
 		{#each versos as verso, i (i)}
 			<p class="verso" class:activo={i === actual} class:leido={i < actual}>
 				{#if disponible && tiempos[i] !== undefined}
@@ -99,7 +105,7 @@
 
 	{#if marcar}
 		<div class="marcas caption">
-			<p>Modo marcar: barra espaciadora al empezar cada verso ({marcas.length}/{versos.length}).</p>
+			<p>{ui.marcar} ({marcas.length}/{versos.length}).</p>
 			<code>tiempos={JSON.stringify(marcas)}</code>
 		</div>
 	{/if}

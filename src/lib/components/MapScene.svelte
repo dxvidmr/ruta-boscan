@@ -8,22 +8,30 @@
 	import { onMount, untrack } from 'svelte';
 	import { asset } from '$app/paths';
 	import 'maplibre-gl/dist/maplibre-gl.css';
-	import { ciudades, lugares, type Vista } from '#lib/content/lugares.ts';
+	import { ciudades, lugares, rotuloLugar, type Vista } from '#lib/content/lugares.ts';
 	import { plano1806 } from '#lib/content/planos.ts';
 	import { getMedia } from '#lib/content/media.ts';
+	import { idioma } from '#lib/i18n/index.ts';
+	import { interfaz } from '#lib/i18n/interfaz.ts';
 
 	let {
 		vista,
 		/** Si es false, el mapa está oculto: se coloca sin animación en la vista que viene */
 		activa = true,
 		/** Intensidad de las calles actuales elegida por el lector; si falta, la del paso */
-		mezcla
-	}: { vista: Vista; activa?: boolean; mezcla?: number } = $props();
+		mezcla,
+		listo = $bindable(false)
+	}: { vista: Vista; activa?: boolean; mezcla?: number; listo?: boolean } = $props();
 
 	let host: HTMLDivElement;
 	let map: import('maplibre-gl').Map | undefined;
-	let marcadores: { el: HTMLElement; escala: Vista['marcadores']; id: string }[] = [];
-	let listo = $state(false);
+	const marcadores: {
+		el: HTMLElement;
+		rotulo: HTMLElement;
+		nombre: string;
+		escala: Vista['marcadores'];
+		id: string;
+	}[] = [];
 
 	const reducido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const barcelona = ciudades[0].coord;
@@ -56,7 +64,11 @@
 				center: vista.centro,
 				zoom: vista.zoom,
 				interactive: false,
-				attributionControl: { compact: true }
+				attributionControl: { compact: true },
+				locale: {
+					'Map.Title': interfaz[$idioma].mapa,
+					'AttributionControl.ToggleAttribution': interfaz[$idioma].atribucion
+				}
 			});
 
 			map.on('style.load', () => {
@@ -165,11 +177,14 @@
 				el.className = 'marcador';
 				// MapLibre fija `opacity` en línea sobre el elemento del marcador: la visibilidad
 				// se controla en un envoltorio interior para que no la anule.
-				el.innerHTML = `<span class="contenido"><span class="punto"></span><span class="nombre">${texto}</span></span>`;
+				el.innerHTML =
+					'<span class="contenido"><span class="punto"></span><span class="nombre"></span></span>';
+				const rotulo = el.querySelector<HTMLElement>('.nombre')!;
+				rotulo.textContent = rotuloLugar(id, texto, $idioma);
 				new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] })
 					.setLngLat(coord)
 					.addTo(map!);
-				marcadores.push({ el, escala, id });
+				marcadores.push({ el, rotulo, nombre: texto, escala, id });
 			};
 			for (const c of ciudades) crear(c.nombre, c.coord, 'mediterraneo', c.nombre);
 			// Solo llevan punto los lugares cuya posición se conoce; los demás se marcan por la calle
@@ -182,6 +197,19 @@
 			cancelled = true;
 			map?.remove();
 		};
+	});
+
+	$effect(() => {
+		const actual = $idioma;
+		for (const { id, nombre, rotulo } of marcadores) {
+			rotulo.textContent = rotuloLugar(id, nombre, actual);
+		}
+		if (!listo) return;
+		const ui = interfaz[actual];
+		map?.getCanvas().setAttribute('aria-label', ui.mapa);
+		const atribucion = host.querySelector('.maplibregl-ctrl-attrib-button');
+		atribucion?.setAttribute('aria-label', ui.atribucion);
+		atribucion?.setAttribute('title', ui.atribucion);
 	});
 
 	function aplicar(v: Vista, animar: boolean) {
