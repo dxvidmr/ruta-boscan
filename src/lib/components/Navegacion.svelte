@@ -3,7 +3,7 @@
 	del recorrido para saltar a cualquiera de ellas dentro del mismo scroll.
 -->
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import SelectorIdioma from './SelectorIdioma.svelte';
 	import { getControlPlano } from '#lib/content/control-plano.ts';
 	import { secciones, type Seccion } from '#lib/content/secciones.ts';
@@ -101,6 +101,12 @@
 			{/each}
 		</ol>
 		<footer class="pie caption">
+			<img
+				class="logo-departamento"
+				src={asset('media/logodeptnegro.svg')}
+				alt="Departament de Filologia Espanyola, Universitat Autònoma de Barcelona"
+				lang="ca"
+			/>
 			<p>© 2026 David Merino Recalde</p>
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- enlace externo -->
 			<p><a href="https://dfe.uab.cat/beyr/" target="_blank" rel="noopener">dfe.uab.cat/beyr</a></p>
@@ -296,6 +302,12 @@
 		display: grid;
 		gap: var(--space-3xs);
 		color: var(--ink-soft);
+	}
+
+	.logo-departamento {
+		width: min(100%, 17rem);
+		aspect-ratio: 857.8 / 156.24;
+		margin-bottom: var(--space-xs);
 	}
 
 	.pie a {
